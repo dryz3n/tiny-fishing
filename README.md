@@ -21,8 +21,10 @@ The 26 original slots keep their numbers. Four more catches round out the collec
 
 - Each undiscovered catch shows only its silhouette and a question mark.
 - Your first catch reveals the portrait, name and slot number. Hover over it to see its fishing spots. The label and border record your best quality.
-- The bar tracks discoveries across all 15 fishing regions. The interface and catch notifications support English and Spanish.
+- The bar tracks discoveries across 18 fishing regions. The same JAR includes English and Spanish. The mod follows each player's game language and uses English as its fallback.
 - `/tf codex` opens the collection. **`/tf reset` clears your discoveries and best qualities.**
+
+The [fishing guide](docs/FISHING_GUIDE.md) lists all 30 catches by region, including their odds. It contains spoilers.
 
 ## Installation
 

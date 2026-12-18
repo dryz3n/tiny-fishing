@@ -115,7 +115,7 @@
   },
   {
     "id": "jellyfish_man_of_war",
-    "displayName": "Man O' War",
+    "displayName": "Man Of War",
     "nameKey": "server.npcRoles.Jellyfish_Man_Of_War.name",
     "iconPath": "Icons/ModelsGenerated/Jellyfish_Man_Of_War.png"
   },

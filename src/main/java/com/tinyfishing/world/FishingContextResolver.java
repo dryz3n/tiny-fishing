@@ -38,7 +38,7 @@ public final class FishingContextResolver {
         Map<String, FishingRegionDefinition> regionsByEnvironmentId = new java.util.HashMap<>();
         for (FishingRegionDefinition region : fishingRegions) {
             for (String environmentId : region.environmentIds()) {
-                regionsByEnvironmentId.put(environmentId, region);
+                regionsByEnvironmentId.put(environmentId.toLowerCase(Locale.ROOT), region);
             }
         }
 
@@ -125,17 +125,22 @@ public final class FishingContextResolver {
         if (environmentId == null || environmentId.isBlank()) {
             return null;
         }
-        FishingRegionDefinition exactRegion = regionsByEnvironmentId.get(environmentId);
+        String normalizedEnvironmentId = environmentId.toLowerCase(Locale.ROOT);
+        FishingRegionDefinition exactRegion = regionsByEnvironmentId.get(normalizedEnvironmentId);
         if (exactRegion != null) {
             return exactRegion;
         }
 
-        String normalizedEnvironmentId = environmentId.toLowerCase(Locale.ROOT);
         String zonePrefix = extractZonePrefix(normalizedEnvironmentId);
-        FishingRegionDefinition bestFallback = null;
-        int bestScore = 0;
+        if (zonePrefix == null) {
+            return null;
+        }
+        // A zone name alone should use its default pool, regardless of table order.
+        FishingRegionDefinition bestFallback = regionsByEnvironmentId.get("env_" + zonePrefix);
+        int bestScore = 1;
+        Set<String> environmentTokens = tokenizeEnvironmentId(normalizedEnvironmentId);
         for (FishingRegionDefinition region : fishingRegions) {
-            int score = scoreFallbackRegion(region, normalizedEnvironmentId, zonePrefix);
+            int score = scoreFallbackRegion(region, environmentTokens, zonePrefix);
             if (score > bestScore) {
                 bestScore = score;
                 bestFallback = region;
@@ -145,13 +150,12 @@ public final class FishingContextResolver {
         return bestFallback;
     }
 
-    private int scoreFallbackRegion(FishingRegionDefinition region, String environmentId, String zonePrefix) {
+    private int scoreFallbackRegion(FishingRegionDefinition region, Set<String> environmentTokens, String zonePrefix) {
         String regionZonePrefix = extractZonePrefix(region.regionId().toLowerCase(Locale.ROOT));
-        if (zonePrefix != null && !zonePrefix.equals(regionZonePrefix)) {
+        if (!zonePrefix.equals(regionZonePrefix)) {
             return 0;
         }
 
-        Set<String> environmentTokens = tokenizeEnvironmentId(environmentId);
         int bestScore = 0;
         for (String configuredEnvironmentId : region.environmentIds()) {
             int score = countSharedTokens(environmentTokens, tokenizeEnvironmentId(configuredEnvironmentId.toLowerCase(Locale.ROOT)));

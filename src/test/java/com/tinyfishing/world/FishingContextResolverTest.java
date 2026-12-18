@@ -18,8 +18,25 @@ class FishingContextResolverTest {
         assertEquals("zone4_volcanic", resolver.resolveRegion("Env_Zone4_Shores").regionId());
         assertEquals("zone1_highlands", resolver.resolveRegion("Env_Zone1_Forests_Deeproot").regionId());
         assertEquals("zone3_glacial", resolver.resolveRegion("Env_Zone3_Glacial_Henges").regionId());
+        assertEquals("zone2_savanna", resolver.resolveRegion("Env_Zone2_Plateaus").regionId());
+        assertEquals("zone3_tundra", resolver.resolveRegion("Env_Zone3_Encounters").regionId());
+        assertEquals("zone3_caves", resolver.resolveRegion("Env_Zone3_Caves_Mountains").regionId());
+        assertEquals("zone3_volcanic_caves", resolver.resolveRegion("Env_Zone3_Caves_Volcanic_T3").regionId());
+        assertEquals("portal_oasis", resolver.resolveRegion("Env_Portals_Oasis").regionId());
+        assertNull(resolver.resolveRegion("Env_Unrelated_Shores"));
         assertNull(resolver.resolveRegion(null));
         assertNull(resolver.resolveRegion("Env_Zone9_Shores"));
+    }
+
+    @Test
+    void everyConfiguredEnvironmentReachesItsOwnPool() {
+        var config = new TinyFishingConfigLoader(HytaleLogger.getLogger()).loadBundled();
+        var resolver = new FishingContextResolver(config.rods(), config.fishingRegions());
+        for (var region : config.fishingRegions()) {
+            for (String id : region.environmentIds()) {
+                assertSame(region, resolver.resolveRegion(id), id);
+            }
+        }
     }
 
     @Test

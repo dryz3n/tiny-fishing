@@ -2,7 +2,7 @@
   {
     "regionId": "zone1_plains",
     "displayName": "Zone 1 Plains Waters",
-    "environmentIds": ["Env_Zone1_Plains"],
+    "environmentIds": ["Env_Zone1", "Env_Zone1_Plains"],
     "fishEntries": [
       { "targetId": "minnow", "weight": 60 },
       { "targetId": "bluegill", "weight": 40 }
@@ -94,7 +94,7 @@
   {
     "regionId": "zone2_savanna",
     "displayName": "Zone 2 Savanna Waters",
-    "environmentIds": ["Env_Zone2_Savanna"],
+    "environmentIds": ["Env_Zone2", "Env_Zone2_Savanna"],
     "fishEntries": [
       { "targetId": "catfish", "weight": 65 },
       { "targetId": "eel_moray", "weight": 35 }
@@ -110,6 +110,21 @@
     "regionId": "zone2_desert_oasis",
     "displayName": "Zone 2 Desert Oasis Waters",
     "environmentIds": ["Env_Zone2_Deserts", "Env_Zone2_Oasis"],
+    "fishEntries": [
+      { "targetId": "piranha_black", "weight": 60 },
+      { "targetId": "trilobite_black", "weight": 40 }
+    ],
+    "trashEntries": [
+      { "itemId": "Rubble_Stone", "weight": 40 },
+      { "itemId": "Rubble_Stone_Medium", "weight": 35 },
+      { "itemId": "Ingredient_Stick", "weight": 25 }
+    ],
+    "prizeEntries": []
+  },
+  {
+    "regionId": "portal_oasis",
+    "displayName": "Windrider Valley",
+    "environmentIds": ["Env_Portals_Oasis"],
     "fishEntries": [
       { "targetId": "piranha_black", "weight": 60 },
       { "targetId": "trilobite_black", "weight": 40 }
@@ -140,7 +155,7 @@
   {
     "regionId": "zone3_tundra",
     "displayName": "Zone 3 Tundra Waters",
-    "environmentIds": ["Env_Zone3_Tundra"],
+    "environmentIds": ["Env_Zone3", "Env_Zone3_Tundra"],
     "fishEntries": [
       { "targetId": "bluegill", "weight": 35 },
       { "targetId": "pike", "weight": 65 }
@@ -182,14 +197,48 @@
     "prizeEntries": []
   },
   {
+    "regionId": "zone3_caves",
+    "displayName": "Zone 3 Caves",
+    "environmentIds": ["Env_Zone3_Caves", "Env_Zone3_Caves_Tundra", "Env_Zone3_Caves_Forests", "Env_Zone3_Caves_Glacial", "Env_Zone3_Caves_Mountains"],
+    "fishEntries": [
+      { "targetId": "snapjaw", "weight": 35 },
+      { "targetId": "frostgill", "weight": 35 },
+      { "targetId": "trilobite", "weight": 30 }
+    ],
+    "trashEntries": [
+      { "itemId": "Rubble_Stone", "weight": 50 },
+      { "itemId": "Rubble_Stone_Medium", "weight": 30 },
+      { "itemId": "Ingredient_Stick", "weight": 20 }
+    ],
+    "prizeEntries": []
+  },
+  {
+    "regionId": "zone3_volcanic_caves",
+    "displayName": "Zone 3 Volcanic Caves",
+    "environmentIds": ["Env_Zone3_Caves_Volcanic_T1", "Env_Zone3_Caves_Volcanic_T2", "Env_Zone3_Caves_Volcanic_T3"],
+    "fishEntries": [
+      { "targetId": "eel_moray", "weight": 40 },
+      { "targetId": "piranha_black", "weight": 30 },
+      { "targetId": "frostgill", "weight": 30 }
+    ],
+    "trashEntries": [
+      { "itemId": "Rubble_Stone", "weight": 50 },
+      { "itemId": "Rubble_Stone_Medium", "weight": 30 },
+      { "itemId": "Ingredient_Stick", "weight": 20 }
+    ],
+    "prizeEntries": []
+  },
+  {
     "regionId": "zone0_temperate",
     "displayName": "Temperate Ocean",
     "environmentIds": ["Env_Zone0", "Env_Zone0_Temperate"],
     "fishEntries": [
-      { "targetId": "tang_blue", "weight": 35 },
-      { "targetId": "pufferfish", "weight": 30 },
-      { "targetId": "jellyfish_blue", "weight": 20 },
-      { "targetId": "lobster", "weight": 12 },
+      { "targetId": "minnow", "weight": 25 },
+      { "targetId": "bluegill", "weight": 25 },
+      { "targetId": "tang_blue", "weight": 17 },
+      { "targetId": "pufferfish", "weight": 14 },
+      { "targetId": "jellyfish_blue", "weight": 10 },
+      { "targetId": "lobster", "weight": 6 },
       { "targetId": "whale_humpback", "weight": 3 }
     ],
     "trashEntries": [
@@ -205,10 +254,12 @@
     "displayName": "Warm Ocean",
     "environmentIds": ["Env_Zone0_Warm"],
     "fishEntries": [
-      { "targetId": "clownfish", "weight": 30 },
-      { "targetId": "tang_lemon_peel", "weight": 25 },
-      { "targetId": "tang_sailfin", "weight": 20 },
-      { "targetId": "jellyfish_red", "weight": 18 },
+      { "targetId": "bluegill", "weight": 24 },
+      { "targetId": "eel_moray", "weight": 24 },
+      { "targetId": "clownfish", "weight": 14 },
+      { "targetId": "tang_lemon_peel", "weight": 12 },
+      { "targetId": "tang_sailfin", "weight": 10 },
+      { "targetId": "jellyfish_red", "weight": 9 },
       { "targetId": "shark_hammerhead", "weight": 7 }
     ],
     "trashEntries": [

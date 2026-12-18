@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 public final class TinyFishingCommand extends AbstractCommandCollection {
     public TinyFishingCommand(TinyFishingPlugin plugin) {
-        super("tf", "Tiny Fishing commands");
+        super("tf", "server.tinyFishing.commands.tf");
         addAliases("tinyfishing");
         addSubCommand(new TinyFishingCodexCommand(plugin));
         addSubCommand(new TinyFishingResetCommand(plugin));
@@ -22,7 +22,7 @@ public final class TinyFishingCommand extends AbstractCommandCollection {
         private final TinyFishingPlugin plugin;
 
         private TinyFishingCodexCommand(TinyFishingPlugin plugin) {
-            super("codex", "Open fishdex");
+            super("codex", "server.tinyFishing.commands.codex");
             this.plugin = plugin;
         }
 
@@ -36,7 +36,7 @@ public final class TinyFishingCommand extends AbstractCommandCollection {
         private final TinyFishingPlugin plugin;
 
         private TinyFishingResetCommand(TinyFishingPlugin plugin) {
-            super("reset", "Reset Tiny Fishing codex progress");
+            super("reset", "server.tinyFishing.commands.reset");
             this.plugin = plugin;
         }
 

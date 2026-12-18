@@ -3,9 +3,9 @@
 ## 1.1.0
 
 - Updated casting, water detection, bobber movement and the server manifest for Hytale 0.8.3.
-- Extended the codex from 26 to 30 catches and added three ocean regions and volcanic waters.
+- Extended the codex from 26 to 30 catches across 18 fishing regions, including three oceans, Zone 3 caves, Windrider Valley and Zone 4 waters.
 - Restored portraits and added 30 illustrated silhouettes, discovery progress and written quality labels. Fishing spots appear on hover after discovery.
-- Added Spanish translations and localized discovery notifications.
+- Added Spanish translations and localized discovery notifications and command help. English is the fallback language.
 - Kept 1.0 save keys and slot order. Removed the world-wide entity scan on each cast.
 - Added cross-platform build paths and regression tests against the local game assets.
 

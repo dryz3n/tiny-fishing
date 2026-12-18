@@ -14,6 +14,7 @@ import com.tinyfishing.fishing.FishingSessionState;
 import com.tinyfishing.fishing.LootTableService;
 import com.tinyfishing.loot.CatchType;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.Random;
 import java.util.UUID;
 import org.bson.BsonDocument;
@@ -73,18 +74,24 @@ class FishingTest {
         var codex = new CodexService(config);
         var caught = new FishingPlayerDataComponent();
         for (var region : config.fishingRegions()) {
-            int offset = 0;
-            for (var entry : region.fishEntries()) {
-                int start = offset;
+            var counts = new HashMap<String, Integer>();
+            for (int ticket = 0; ticket < 100; ticket++) {
+                int roll = ticket;
                 var reward = loot.rollReward(region.regionId(), CatchType.FISH, new Random() {
-                    @Override public int nextInt(int bound) { return start % bound; }
+                    @Override public int nextInt(int bound) {
+                        assertEquals(100, bound, region.regionId());
+                        return roll;
+                    }
                 });
-                assertEquals(entry.targetId(), reward.fishId());
+                counts.merge(reward.fishId(), 1, Integer::sum);
+                var fish = codex.forFish(reward.fishId());
+                assertTrue(fish.habitats().contains(region), reward.fishId());
                 assertNotNull(reward.rewardItemId());
-                caught.discover(codex.forFish(reward.fishId()).slot().id());
-                offset += entry.weight();
+                caught.discover(fish.slot().id());
             }
-            assertEquals(100, offset, region.regionId());
+            for (var entry : region.fishEntries()) {
+                assertEquals(entry.weight(), counts.get(entry.targetId()), region.regionId() + " / " + entry.targetId());
+            }
         }
         assertEquals(30, codex.getDiscoveredCount(caught));
     }

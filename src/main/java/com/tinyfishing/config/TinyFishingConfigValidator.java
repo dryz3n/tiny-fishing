@@ -8,6 +8,7 @@ import com.tinyfishing.item.WeightedFishingEntry;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -90,7 +91,7 @@ public final class TinyFishingConfigValidator {
 
             for (String environmentId : region.environmentIds()) {
                 require(hasText(environmentId), "Fishing region '" + region.regionId() + "' contains a blank environment id.");
-                String previousRegionId = regionIdsByEnvironmentId.putIfAbsent(environmentId, region.regionId());
+                String previousRegionId = regionIdsByEnvironmentId.putIfAbsent(environmentId.toLowerCase(Locale.ROOT), region.regionId());
                 require(
                     previousRegionId == null,
                     "Environment id '" + environmentId + "' is mapped to both region '" + previousRegionId + "' and region '" + region.regionId() + "'."
