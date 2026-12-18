@@ -13,13 +13,13 @@ Group {
     Anchor: (Full: 1);
     Background: #112639;
 
-    Group {
-      Anchor: (Top: 27, Left: 39, Width: 84, Height: 56);
-      Background: "Unknown.png";
+    AssetImage #Silhouette {
+      Anchor: (Top: 3, Left: 35, Width: 92, Height: 92);
+      FallbackTexturePath: "UI/Custom/TinyFishing/Water.png";
     }
 
     Label #Habitat {
-      Anchor: (Horizontal: 5, Top: 87, Height: 40);
+      Anchor: (Horizontal: 5, Top: 92, Height: 40);
       Style: (FontSize: 13, TextColor: #94b5c5, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }

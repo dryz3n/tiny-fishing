@@ -69,6 +69,7 @@ public final class FishingCodexPage extends BasicCustomUIPage {
             ui.set(card + "Location.TooltipText", String.join("\n", habitats));
 
             if (!data.hasDiscovered(slot.id())) {
+                ui.set(card + "Silhouette.AssetPath", FishSilhouette.path(slot));
                 ui.set(card + "Habitat.Text", habitats.getFirst());
                 continue;
             }

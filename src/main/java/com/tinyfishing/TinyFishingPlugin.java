@@ -10,6 +10,7 @@ import com.tinyfishing.fishing.FishingService;
 import com.tinyfishing.fishing.LootTableService;
 import com.tinyfishing.interaction.FishingRodInteraction;
 import com.tinyfishing.system.FishingBobberSystem;
+import com.tinyfishing.ui.FishSilhouette;
 import com.tinyfishing.ui.FishingCodexPage;
 import com.tinyfishing.world.FishingContextResolver;
 import com.hypixel.hytale.component.ComponentType;
@@ -64,6 +65,11 @@ public final class TinyFishingPlugin extends JavaPlugin {
         EventRegistry eventRegistry = getEventRegistry();
         eventRegistry.registerGlobal(PlayerReadyEvent.class, this::onPlayerReady);
         eventRegistry.registerGlobal(PlayerDisconnectEvent.class, this::onPlayerDisconnect);
+    }
+
+    @Override
+    protected void start() {
+        FishSilhouette.register(getIdentifier().toString(), runtime.config().codexEntries(), getLogger());
     }
 
     @Override

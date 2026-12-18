@@ -5,7 +5,6 @@ items.TinyFishing_Bobber_Item.description = Un pequeño flotador rojo y blanco.
 
 tinyFishing.title = Códice de pesca
 tinyFishing.found = Descubiertos
-tinyFishing.help = Pasa el cursor por cada ficha para ver dónde pescar. El borde indica la mejor calidad.
 tinyFishing.close = Cerrar
 tinyFishing.newFish = Nueva captura
 tinyFishing.newBest = Nueva mejor calidad

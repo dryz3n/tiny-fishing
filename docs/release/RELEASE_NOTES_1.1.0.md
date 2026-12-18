@@ -13,6 +13,6 @@ Tested with Hytale 0.8.3. Replace the old JAR while the world is stopped. Your p
 
 ## A smaller field guide
 
-The codex fits five cards per row and shows the number of unique catches. Empty cards give a location hint without revealing the fish. Hover to see every habitat. Discovered cards show the best quality in words and in color.
+The codex fits five cards per row and shows the number of unique catches. Each undiscovered card shows the fish's silhouette and one habitat. Hover to see every habitat. A first catch reveals the portrait and name. The card records the best quality in words and in color.
 
 English and Spanish are included. The recipe, bite timing and 70/20/10 reward split are unchanged.

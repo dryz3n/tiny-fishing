@@ -5,7 +5,6 @@ items.TinyFishing_Bobber_Item.description = A tiny red and white float.
 
 tinyFishing.title = Fishing Codex
 tinyFishing.found = Discovered
-tinyFishing.help = Hover over a slot to see where to fish. The border shows your best catch.
 tinyFishing.close = Close
 tinyFishing.newFish = New discovery
 tinyFishing.newBest = New best quality

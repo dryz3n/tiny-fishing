@@ -19,7 +19,7 @@ Each successful reel gives you a fish (70%), a piece of debris (20%) or a prize 
 
 The 26 original slots keep their numbers. Four more catches round out the collection. Look for a crab on the shore or take a trip out to sea. Even the volcanic coast has something to catch in the **water**.
 
-- Each empty slot gives a habitat hint. Hover over any slot to see all its fishing spots.
+- Each undiscovered catch shows its silhouette and a habitat hint. Hover over a slot to see all its fishing spots.
 - A portrait and name appear after your first catch. The label and border record your best quality.
 - The bar tracks discoveries across all 15 fishing regions. The interface and catch notifications support English and Spanish.
 - `/tf codex` opens the collection. **`/tf reset` clears your discoveries and best qualities.**

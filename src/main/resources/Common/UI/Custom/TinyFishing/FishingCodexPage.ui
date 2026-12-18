@@ -15,7 +15,7 @@ Group #CodexRoot {
   }
 
   Group {
-    Anchor: (Width: 904, Height: 624);
+    Anchor: (Width: 904, Height: 614);
     Background: #325569;
     Padding: (Full: 2);
     LayoutMode: Top;
@@ -68,19 +68,15 @@ Group #CodexRoot {
     }
 
     Group {
-      Anchor: (Height: 44);
-      Background: #10283c;
+      Anchor: (Height: 34);
+      Background: #0c1c2b;
       Padding: (Horizontal: 20);
       LayoutMode: Left;
 
-      Label {
-        FlexWeight: 1;
-        Style: (FontSize: 14, TextColor: #a7c7d4, VerticalAlignment: Center);
-        Text: %server.tinyFishing.help;
-      }
+      Group { FlexWeight: 1; }
 
       Label {
-        Anchor: (Width: 46, Height: 24, Top: 10);
+        Anchor: (Width: 46, Height: 24, Top: 5);
         Background: #27465c;
         Style: (FontSize: 13, TextColor: #d3ebe9, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
         Text: "Esc";
