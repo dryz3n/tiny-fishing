@@ -13,7 +13,7 @@ The server supplies the plugin API, JOML and BSON. Gradle reads the server JAR's
 - The rod's secondary interaction calls `FishingRodInteraction`. A server raycast locates water. The resolver checks the active item, range, fluid and environment in the loaded chunk section.
 - The world thread owns catch rewards and entity changes. One scheduled bite and expiry belong to each active cast. The bobber system handles movement and splashes.
 - The player component keeps the existing `tiny_fishing_player_data` key, `DiscoveredFishIds` and `BestCatchQualities`. The codex derives habitat lists from the regional loot tables.
-- Undiscovered slots use bundled silhouettes keyed by entry ID. The UI draws a question mark over each silhouette. Only discovered slots receive a number, portrait, name, quality and location tooltip.
+- Undiscovered slots use pixel art keyed by entry ID. Each 84 × 56 icon includes the question mark and bubbles. Only discovered slots receive a number, portrait, name, quality and location tooltip.
 
 ## Verification
 

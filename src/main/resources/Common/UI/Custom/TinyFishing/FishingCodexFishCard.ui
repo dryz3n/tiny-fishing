@@ -5,34 +5,17 @@ $C = "../Common.ui";
   RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center
 );
 
-@Mystery = LabelStyle(
-  FontName: "Secondary", FontSize: 24, RenderBold: true,
-  HorizontalAlignment: Center, VerticalAlignment: Center
-);
-
 Group {
   Anchor: (Width: 164, Height: 144, Right: 10, Bottom: 10);
   Background: #263f52;
 
   Group #Hidden {
     Anchor: (Full: 1);
-    Background: "DeepWater.png";
+    Background: #112639;
 
     AssetImage #Silhouette {
-      Anchor: (Top: 15, Left: 17, Width: 128, Height: 112);
-      FallbackTexturePath: "UI/Custom/TinyFishing/DeepWater.png";
-    }
-
-    Label {
-      Anchor: (Horizontal: 0, Top: 53, Height: 40);
-      Style: (...@Mystery, TextColor: #102737);
-      Text: "?";
-    }
-
-    Label {
-      Anchor: (Horizontal: 0, Top: 51, Height: 40);
-      Style: (...@Mystery, TextColor: #d3efef);
-      Text: "?";
+      Anchor: (Top: 43, Left: 39, Width: 84, Height: 56);
+      FallbackTexturePath: "UI/Custom/TinyFishing/Silhouettes/tang_blue.png";
     }
   }
 

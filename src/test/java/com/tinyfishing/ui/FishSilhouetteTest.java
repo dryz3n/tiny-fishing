@@ -11,6 +11,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FishSilhouetteTest {
+    private static final int QUESTION_MARK = 0xff9dc0c6;
+    private static final int BUBBLE = 0xff427088;
+
     @Test
     void everySlotHasADistinctCenteredSilhouette() throws IOException {
         var config = new TinyFishingConfigLoader(HytaleLogger.getLogger()).loadBundled();
@@ -20,21 +23,30 @@ class FishSilhouetteTest {
                 assertNotNull(input, slot.id());
                 var image = ImageIO.read(input);
                 assertNotNull(image, slot.id());
-                assertEquals(128, image.getWidth(), slot.id());
-                assertEquals(112, image.getHeight(), slot.id());
+                int width = image.getWidth();
+                int height = image.getHeight();
+                assertEquals(84, width, slot.id());
+                assertEquals(56, height, slot.id());
                 var shape = new BitSet();
-                for (int y = 0; y < 112; y++) {
-                    for (int x = 0; x < 128; x++) {
-                        int alpha = image.getRGB(x, y) >>> 24;
-                        if (x == 0 || y == 0 || x == 127 || y == 111) {
+                boolean hasQuestionMark = false;
+                for (int y = 0; y < height; y++) {
+                    for (int x = 0; x < width; x++) {
+                        int color = image.getRGB(x, y);
+                        int alpha = color >>> 24;
+                        if (x == 0 || y == 0 || x == width - 1 || y == height - 1) {
                             assertEquals(0, alpha, "Clipped silhouette: " + slot.id());
                         }
-                        if (alpha >= 128) {
-                            shape.set(y * 128 + x);
+                        assertEquals(image.getRGB(x - x % 2, y - y % 2), color, slot.id());
+                        if (color == QUESTION_MARK) {
+                            hasQuestionMark = true;
+                        }
+                        if (alpha == 255 && color != BUBBLE) {
+                            shape.set(y * width + x);
                         }
                     }
                 }
-                assertTrue(shape.get(56 * 128 + 64), "Empty behind question mark: " + slot.id());
+                assertTrue(hasQuestionMark, "Missing pixel question mark: " + slot.id());
+                assertTrue(shape.get(height / 2 * width + width / 2), "Empty center: " + slot.id());
                 assertTrue(shapes.add(shape), "Duplicate silhouette: " + slot.id());
             }
         }

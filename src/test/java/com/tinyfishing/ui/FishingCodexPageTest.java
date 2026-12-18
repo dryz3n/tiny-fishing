@@ -75,7 +75,8 @@ class FishingCodexPageTest {
         assertFalse(page.contains("tinyFishing.help"));
         assertFalse(card.contains("Unknown.png"));
         assertFalse(card.contains("#Habitat"));
-        assertTrue(card.contains("Text: \"?\";"));
+        assertTrue(card.contains("Width: 84, Height: 56"));
+        assertFalse(card.contains("Text: \"?\";"), "The pixel question mark is already part of each icon");
         var data = new FishingPlayerDataComponent();
         var commands = new java.util.ArrayList<>(render(data));
         codex.entries().forEach(e -> data.discover(e.slot().id()));
