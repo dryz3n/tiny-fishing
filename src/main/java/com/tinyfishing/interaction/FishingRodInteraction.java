@@ -4,18 +4,18 @@ import com.tinyfishing.TinyFishingPlugin;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.math.vector.Vector3d;
-import com.hypixel.hytale.math.vector.Vector3i;
-import com.hypixel.hytale.server.core.entity.InteractionContext;
-import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
+import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.entity.InteractionContext;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.core.universe.world.World;
+import org.joml.Vector3d;
+import org.joml.Vector3i;
 
 public final class FishingRodInteraction extends SimpleInstantInteraction {
     private static final String CAST_EFFECT_ROOT_ID = "TinyFishing_Rod_Cast";
@@ -63,9 +63,13 @@ public final class FishingRodInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        Vector3i targetBlock = fishingService.resolveTargetWater(commandBuffer, world, playerEntityRef, 12.0f);
+        Vector3i targetBlock = fishingService.resolveTargetWater(commandBuffer, world, playerEntityRef, heldItemId);
         if (targetBlock == null) {
-            world.execute(() -> TinyFishingPlugin.get().openCodexPage(playerEntityRef, playerEntityRef.getStore()));
+            world.execute(() -> {
+                if (playerEntityRef.isValid()) {
+                    TinyFishingPlugin.get().openCodexPage(playerEntityRef, playerEntityRef.getStore());
+                }
+            });
             context.getState().state = InteractionState.Finished;
             return;
         }

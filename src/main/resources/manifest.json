@@ -8,11 +8,11 @@
       "Name": "skyru"
     }
   ],
-  "Website": "https://github.com/drytik/tiny-fishing",
+  "Website": "https://github.com/dryz3n/tiny-fishing",
   "DisabledByDefault": false,
   "IncludesAssetPack": true,
   "Dependencies": {},
   "OptionalDependencies": {},
-  "ServerVersion": "${serverVersion}",
+  "ServerVersion": "~${serverVersion}",
   "Main": "com.tinyfishing.TinyFishingPlugin"
 }

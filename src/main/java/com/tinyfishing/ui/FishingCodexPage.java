@@ -1,142 +1,94 @@
 package com.tinyfishing.ui;
 
 import com.tinyfishing.component.FishingPlayerDataComponent;
-import com.tinyfishing.config.TinyFishingConfig;
-import com.tinyfishing.item.CodexEntryDefinition;
-import com.tinyfishing.item.FishDefinition;
+import com.tinyfishing.fishing.CodexService;
+import com.tinyfishing.item.FishingRegionDefinition;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.BasicCustomUIPage;
+import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.Locale;
+import java.util.function.Function;
 
 public final class FishingCodexPage extends BasicCustomUIPage {
     private static final String PAGE_PATH = "TinyFishing/FishingCodexPage.ui";
     private static final String CARD_PATH = "TinyFishing/FishingCodexFishCard.ui";
-    private static final String UNKNOWN_NAME = "Unknown";
 
     private final Ref<EntityStore> playerEntityRef;
     private final Store<EntityStore> store;
     private final ComponentType<EntityStore, FishingPlayerDataComponent> dataType;
-    private final List<CatalogEntry> entries;
+    private final CodexService codex;
+    private final String language;
 
     public FishingCodexPage(
         PlayerRef playerRef,
         Ref<EntityStore> playerEntityRef,
         Store<EntityStore> store,
         ComponentType<EntityStore, FishingPlayerDataComponent> dataType,
-        TinyFishingConfig config
+        CodexService codex
     ) {
         super(playerRef, CustomPageLifetime.CanDismiss);
         this.playerEntityRef = playerEntityRef;
         this.store = store;
         this.dataType = dataType;
-        this.entries = buildEntries(config);
+        this.codex = codex;
+        this.language = playerRef.getLanguage();
     }
 
     @Override
-    public void build(UICommandBuilder uiCommandBuilder) {
-        FishingPlayerDataComponent data = store.ensureAndGetComponent(playerEntityRef, dataType);
+    public void build(UICommandBuilder ui) {
+        render(ui, codex, store.ensureAndGetComponent(playerEntityRef, dataType), this::regionName);
+    }
 
-        uiCommandBuilder.append(PAGE_PATH);
-        uiCommandBuilder.clear("#FishList");
-        uiCommandBuilder.set("#Summary.Text", buildSummaryText(data));
+    private String regionName(FishingRegionDefinition region) {
+        String name = I18nModule.get().getMessage(language, "server.tinyFishing.region." + region.regionId());
+        return name == null || name.isBlank() ? region.displayName() : name;
+    }
 
-        for (int index = 0; index < entries.size(); index++) {
-            CatalogEntry entry = entries.get(index);
-            boolean discovered = data.hasDiscovered(entry.codexEntryId());
-            String selector = "#FishList[" + index + "]";
+    static void render(UICommandBuilder ui, CodexService codex, FishingPlayerDataComponent data,
+                       Function<FishingRegionDefinition, String> regionName) {
+        int found = codex.getDiscoveredCount(data);
+        int total = codex.entries().size();
+        ui.append(PAGE_PATH);
+        ui.set("#Summary.Text", found + " / " + total);
+        ui.set("#Progress.Value", (float) found / total);
 
-            uiCommandBuilder.append("#FishList", CARD_PATH);
-            uiCommandBuilder.set(selector + " #Name.Text", discovered ? entry.displayName() : UNKNOWN_NAME);
-            uiCommandBuilder.set(selector + " #Details.Visible", true);
-            uiCommandBuilder.set(selector + " #UnknownPlate.Visible", !discovered);
-            uiCommandBuilder.set(selector + " #Icon.Visible", discovered);
-            uiCommandBuilder.set(selector + " #QuestionMark.Visible", !discovered);
-            String bestQuality = discovered ? normalizeQuality(data.getBestCatchQuality(entry.codexEntryId()), entry.rarity()) : null;
-            uiCommandBuilder.set(selector + " #BorderUnknown.Visible", !discovered);
-            uiCommandBuilder.set(selector + " #BorderCommon.Visible", discovered && qualityMatches(bestQuality, "common"));
-            uiCommandBuilder.set(selector + " #BorderUncommon.Visible", discovered && qualityMatches(bestQuality, "uncommon"));
-            uiCommandBuilder.set(selector + " #BorderRare.Visible", discovered && qualityMatches(bestQuality, "rare"));
-            uiCommandBuilder.set(selector + " #BorderEpic.Visible", discovered && qualityMatches(bestQuality, "epic"));
-            uiCommandBuilder.set(selector + " #BorderLegendary.Visible", discovered && qualityMatches(bestQuality, "legendary"));
+        for (int index = 0; index < total; index++) {
+            var entry = codex.entries().get(index);
+            var slot = entry.slot();
+            String card = "#FishList[" + index + "] #";
+            ui.append("#FishList", CARD_PATH);
 
-            if (discovered && hasText(entry.iconPath())) {
-                uiCommandBuilder.set(selector + " #Icon.AssetPath", entry.iconPath());
-            } else {
-                uiCommandBuilder.setNull(selector + " #Icon.AssetPath");
+            if (!data.hasDiscovered(slot.id())) {
+                ui.set(card + "Silhouette.AssetPath", slot.silhouettePath());
+                continue;
             }
+
+            var habitats = entry.habitats().stream().map(regionName).toList();
+            String best = data.getBestCatchQuality(slot.id());
+            ui.set(card + "Hidden.Visible", false);
+            ui.set(card + "Catch.Visible", true);
+            ui.set(card + "Number.Text", String.format(Locale.ROOT, "%02d", index + 1));
+            ui.set(card + "Location.TooltipText", String.join("\n", habitats));
+            ui.set(card + "Name.Text", Message.translation(slot.nameKey()));
+            ui.set(card + "Icon.AssetPath", slot.iconPath());
+            ui.set(card + qualitySelector(best == null ? entry.rarity() : best) + ".Visible", true);
         }
     }
 
-    private String buildSummaryText(FishingPlayerDataComponent data) {
-        int discovered = 0;
-        for (CatalogEntry entry : entries) {
-            if (data.hasDiscovered(entry.codexEntryId())) {
-                discovered++;
-            }
-        }
-        return discovered + " / " + entries.size();
-    }
-
-    private List<CatalogEntry> buildEntries(TinyFishingConfig config) {
-        Map<String, CodexEntryDefinition> codexById = new LinkedHashMap<>();
-        for (CodexEntryDefinition codexEntry : config.codexEntries()) {
-            codexById.put(codexEntry.id(), codexEntry);
-        }
-
-        Map<String, FishDefinition> fishById = new LinkedHashMap<>();
-        for (FishDefinition fishDefinition : config.fishDefinitions()) {
-            fishById.put(fishDefinition.id(), fishDefinition);
-        }
-
-        Map<String, CatalogEntry> orderedEntries = new LinkedHashMap<>();
-        for (var region : config.fishingRegions()) {
-            for (var fishEntry : region.fishEntries()) {
-                FishDefinition fishDefinition = fishById.get(fishEntry.targetId());
-                if (fishDefinition == null) {
-                    continue;
-                }
-                orderedEntries.putIfAbsent(fishDefinition.codexEntryId(), toCatalogEntry(fishDefinition, codexById));
-            }
-        }
-
-        for (FishDefinition fishDefinition : config.fishDefinitions()) {
-            orderedEntries.putIfAbsent(fishDefinition.codexEntryId(), toCatalogEntry(fishDefinition, codexById));
-        }
-
-        return List.copyOf(orderedEntries.values());
-    }
-
-    private CatalogEntry toCatalogEntry(FishDefinition fishDefinition, Map<String, CodexEntryDefinition> codexById) {
-        CodexEntryDefinition codexEntry = codexById.get(fishDefinition.codexEntryId());
-        String displayName = codexEntry == null || !hasText(codexEntry.displayName()) ? fishDefinition.displayName() : codexEntry.displayName();
-        String iconPath = codexEntry == null ? null : codexEntry.iconPath();
-        return new CatalogEntry(fishDefinition.codexEntryId(), displayName, iconPath, fishDefinition.rarity());
-    }
-
-    private boolean qualityMatches(String quality, String expected) {
-        return hasText(quality) && quality.equalsIgnoreCase(expected);
-    }
-
-    private String normalizeQuality(String quality, String fallback) {
-        if (hasText(quality)) {
-            return quality.toLowerCase();
-        }
-        return hasText(fallback) ? fallback.toLowerCase() : "common";
-    }
-
-    private boolean hasText(String value) {
-        return value != null && !value.isBlank();
-    }
-
-    private record CatalogEntry(String codexEntryId, String displayName, String iconPath, String rarity) {
+    private static String qualitySelector(String quality) {
+        return switch (quality.toLowerCase(Locale.ROOT)) {
+            case "uncommon" -> "Uncommon";
+            case "rare" -> "Rare";
+            case "epic" -> "Epic";
+            case "legendary" -> "Legendary";
+            default -> "Common";
+        };
     }
 }

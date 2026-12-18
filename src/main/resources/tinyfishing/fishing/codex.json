@@ -2,157 +2,181 @@
   {
     "id": "minnow",
     "displayName": "Minnow",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Minnow.png",
-    "hint": "Common in calm freshwater plains and rivers."
+    "nameKey": "server.npcRoles.Minnow.name",
+    "iconPath": "Icons/ModelsGenerated/Minnow.png"
   },
   {
     "id": "bluegill",
     "displayName": "Bluegill",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Bluegill.png",
-    "hint": "Found in warm lowland freshwater."
+    "nameKey": "server.npcRoles.Bluegill.name",
+    "iconPath": "Icons/ModelsGenerated/Bluegill.png"
   },
   {
     "id": "trout_rainbow",
     "displayName": "Rainbow Trout",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Trout_Rainbow.png",
-    "hint": "Likes cool, fast highland water."
+    "nameKey": "server.npcRoles.Trout_Rainbow.name",
+    "iconPath": "Icons/ModelsGenerated/Trout_Rainbow.png"
   },
   {
     "id": "catfish",
     "displayName": "Catfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Catfish.png",
-    "hint": "A heavier freshwater catch from forested water."
+    "nameKey": "server.npcRoles.Catfish.name",
+    "iconPath": "Icons/ModelsGenerated/Catfish.png"
   },
   {
     "id": "piranha",
     "displayName": "Piranha",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Piranha.png",
-    "hint": "Thrives in murky swamp channels."
+    "nameKey": "server.npcRoles.Piranha.name",
+    "iconPath": "Icons/ModelsGenerated/Piranha.png"
   },
   {
     "id": "piranha_black",
     "displayName": "Black Piranha",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Piranha_Black.png",
-    "hint": "A darker swamp predator."
+    "nameKey": "server.npcRoles.Piranha_Black.name",
+    "iconPath": "Icons/ModelsGenerated/Piranha_Black.png"
   },
   {
     "id": "pike",
     "displayName": "Pike",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Pike.png",
-    "hint": "A long freshwater hunter."
+    "nameKey": "server.npcRoles.Pike.name",
+    "iconPath": "Icons/ModelsGenerated/Pike.png"
   },
   {
     "id": "clownfish",
     "displayName": "Clownfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Clownfish.png",
-    "hint": "A bright catch from warm shore waters."
+    "nameKey": "server.npcRoles.Clownfish.name",
+    "iconPath": "Icons/ModelsGenerated/Clownfish.png"
   },
   {
     "id": "tang_blue",
     "displayName": "Blue Tang",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Tang_Blue.png",
-    "hint": "Common around coastal shallows."
+    "nameKey": "server.npcRoles.Tang_Blue.name",
+    "iconPath": "Icons/ModelsGenerated/Tang_Blue.png"
   },
   {
     "id": "tang_chevron",
     "displayName": "Chevron Tang",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Tang_Chevron.png",
-    "hint": "A striped reef fish."
+    "nameKey": "server.npcRoles.Tang_Chevron.name",
+    "iconPath": "Icons/ModelsGenerated/Tang_Chevron.png"
   },
   {
     "id": "tang_lemon_peel",
     "displayName": "Lemon Peel Tang",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Tang_Lemon_Peel.png",
-    "hint": "Found along tropical coastlines."
+    "nameKey": "server.npcRoles.Tang_Lemon_Peel.name",
+    "iconPath": "Icons/ModelsGenerated/Tang_Lemon_Peel.png"
   },
   {
     "id": "tang_sailfin",
     "displayName": "Sailfin Tang",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Tang_Sailfin.png",
-    "hint": "A broader coastal tang."
+    "nameKey": "server.npcRoles.Tang_Sailfin.name",
+    "iconPath": "Icons/ModelsGenerated/Tang_Sailfin.png"
   },
   {
     "id": "pufferfish",
     "displayName": "Pufferfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Pufferfish.png",
-    "hint": "An unusual shore catch."
+    "nameKey": "server.npcRoles.Pufferfish.name",
+    "iconPath": "Icons/ModelsGenerated/Pufferfish.png"
   },
   {
     "id": "lobster",
     "displayName": "Lobster",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Lobster.png",
-    "hint": "A sturdier catch from coastal floors."
+    "nameKey": "server.npcRoles.Lobster.name",
+    "iconPath": "Icons/ModelsGenerated/Lobster.png"
   },
   {
     "id": "jellyfish_blue",
     "displayName": "Blue Jellyfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Jellyfish_Blue.png",
-    "hint": "Drifts in warm shoreline currents."
+    "nameKey": "server.npcRoles.Jellyfish_Blue.name",
+    "iconPath": "Icons/ModelsGenerated/Jellyfish_Blue.png"
   },
   {
     "id": "jellyfish_cyan",
     "displayName": "Cyan Jellyfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Jellyfish_Cyan.png",
-    "hint": "Often found in bright tropical water."
+    "nameKey": "server.npcRoles.Jellyfish_Cyan.name",
+    "iconPath": "Icons/ModelsGenerated/Jellyfish_Cyan.png"
   },
   {
     "id": "jellyfish_green",
     "displayName": "Green Jellyfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Jellyfish_Green.png",
-    "hint": "A common drifting ocean catch."
+    "nameKey": "server.npcRoles.Jellyfish_Green.name",
+    "iconPath": "Icons/ModelsGenerated/Jellyfish_Green.png"
   },
   {
     "id": "jellyfish_yellow",
     "displayName": "Yellow Jellyfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Jellyfish_Yellow.png",
-    "hint": "Seen in warmer coastal current bands."
+    "nameKey": "server.npcRoles.Jellyfish_Yellow.name",
+    "iconPath": "Icons/ModelsGenerated/Jellyfish_Yellow.png"
   },
   {
     "id": "jellyfish_red",
     "displayName": "Red Jellyfish",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Jellyfish_Red.png",
-    "hint": "A brighter tropical jelly catch."
+    "nameKey": "server.npcRoles.Jellyfish_Red.name",
+    "iconPath": "Icons/ModelsGenerated/Jellyfish_Red.png"
   },
   {
     "id": "jellyfish_man_of_war",
-    "displayName": "Man O' War",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Jellyfish_Man_Of_War.png",
-    "hint": "A rare dangerous drift-catcher."
+    "displayName": "Man Of War",
+    "nameKey": "server.npcRoles.Jellyfish_Man_Of_War.name",
+    "iconPath": "Icons/ModelsGenerated/Jellyfish_Man_Of_War.png"
   },
   {
     "id": "eel_moray",
     "displayName": "Moray Eel",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Eel_Moray.png",
-    "hint": "Lives in warmer savanna water."
+    "nameKey": "server.npcRoles.Eel_Moray.name",
+    "iconPath": "Icons/ModelsGenerated/Eel_Moray.png"
   },
   {
     "id": "trilobite_black",
     "displayName": "Black Trilobite",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Trilobite_Black.png",
-    "hint": "An unusual fossil-like desert oasis catch."
+    "nameKey": "server.npcRoles.Trilobite_Black.name",
+    "iconPath": "Icons/ModelsGenerated/Trilobite_Black.png"
   },
   {
     "id": "frostgill",
     "displayName": "Frostgill",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Frostgill.png",
-    "hint": "Thrives in colder waters."
+    "nameKey": "server.npcRoles.Frostgill.name",
+    "iconPath": "Icons/ModelsGenerated/Frostgill.png"
   },
   {
     "id": "trilobite",
     "displayName": "Trilobite",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Trilobite.png",
-    "hint": "Found in harsh northern coasts and glacial water."
+    "nameKey": "server.npcRoles.Trilobite.name",
+    "iconPath": "Icons/ModelsGenerated/Trilobite.png"
   },
   {
     "id": "snapjaw",
     "displayName": "Snapjaw",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Snapjaw.png",
-    "hint": "A dangerous cold-shore predator."
+    "nameKey": "server.npcRoles.Snapjaw.name",
+    "iconPath": "Icons/ModelsGenerated/Snapjaw.png"
   },
   {
     "id": "salmon",
     "displayName": "Salmon",
-    "iconPath": "UI/Custom/Pages/Memories/npcs/Salmon.png",
-    "hint": "A strong highland coldwater fish."
+    "nameKey": "server.npcRoles.Salmon.name",
+    "iconPath": "Icons/ModelsGenerated/Salmon.png"
+  },
+  {
+    "id": "crab",
+    "displayName": "Crab",
+    "nameKey": "server.npcRoles.Crab.name",
+    "iconPath": "Icons/ModelsGenerated/Crab.png"
+  },
+  {
+    "id": "shark_hammerhead",
+    "displayName": "Hammerhead Shark",
+    "nameKey": "server.npcRoles.Shark_Hammerhead.name",
+    "iconPath": "Icons/ModelsGenerated/Shark_Hammerhead.png"
+  },
+  {
+    "id": "whale_humpback",
+    "displayName": "Humpback Whale",
+    "nameKey": "server.npcRoles.Whale_Humpback.name",
+    "iconPath": "Icons/ModelsGenerated/Whale_Humpback.png"
+  },
+  {
+    "id": "shellfish_lava",
+    "displayName": "Lava Coelacanth",
+    "nameKey": "server.npcRoles.Shellfish_Lava.name",
+    "iconPath": "Icons/ModelsGenerated/Shellfish_Lava.png"
   }
 ]

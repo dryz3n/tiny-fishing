@@ -1,101 +1,134 @@
 $C = "../Common.ui";
 
-@FishNameStyle = LabelStyle(
-  Wrap: true,
-  TextColor: #dbe6ef,
-  FontName: "Secondary",
-  RenderBold: true,
-  FontSize: 14,
-  LetterSpacing: 0.1,
-  HorizontalAlignment: Center,
-  VerticalAlignment: Center
-);
-
-@QuestionStyle = LabelStyle(
-  FontSize: 44,
-  TextColor: #eef6ff,
-  RenderBold: true,
-  HorizontalAlignment: Center,
-  VerticalAlignment: Center,
-  FontName: "Secondary"
+@Quality = LabelStyle(
+  FontSize: 11, RenderBold: true, LetterSpacing: 0.5,
+  RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center
 );
 
 Group {
-  Anchor: (Width: 188, Height: 210, Right: 14, Bottom: 14);
+  Anchor: (Width: 164, Height: 144, Right: 10, Bottom: 10);
+  Background: #263f52;
 
-  Group #BorderUnknown {
-    Anchor: (Full: 0);
-    Background: #344558;
-    Visible: true;
+  Group #Hidden {
+    Anchor: (Full: 1);
+    Background: #112639;
+
+    AssetImage #Silhouette {
+      Anchor: (Top: 43, Left: 39, Width: 84, Height: 56);
+      FallbackTexturePath: "UI/Custom/TinyFishing/Silhouettes/tang_blue.png";
+    }
   }
 
-  Group #BorderCommon {
+  Group #Common {
     Anchor: (Full: 0);
-    Background: #9aa3ad;
     Visible: false;
+    Background: #abbecc;
+
+    Group {
+      Anchor: (Full: 2);
+      Background: "Water.png";
+    }
+
+    Label {
+      Anchor: (Bottom: 8, Height: 16, Horizontal: 4);
+      Style: (...@Quality, TextColor: #abbecc);
+      Text: %server.tinyFishing.quality.common;
+    }
   }
 
-  Group #BorderUncommon {
+  Group #Uncommon {
     Anchor: (Full: 0);
-    Background: #4caf66;
     Visible: false;
+    Background: #77dc9d;
+
+    Group {
+      Anchor: (Full: 2);
+      Background: "Water.png";
+    }
+
+    Label {
+      Anchor: (Bottom: 8, Height: 16, Horizontal: 4);
+      Style: (...@Quality, TextColor: #77dc9d);
+      Text: %server.tinyFishing.quality.uncommon;
+    }
   }
 
-  Group #BorderRare {
+  Group #Rare {
     Anchor: (Full: 0);
-    Background: #4f84ff;
     Visible: false;
+    Background: #73b7ff;
+
+    Group {
+      Anchor: (Full: 2);
+      Background: "Water.png";
+    }
+
+    Label {
+      Anchor: (Bottom: 8, Height: 16, Horizontal: 4);
+      Style: (...@Quality, TextColor: #73b7ff);
+      Text: %server.tinyFishing.quality.rare;
+    }
   }
 
-  Group #BorderEpic {
+  Group #Epic {
     Anchor: (Full: 0);
-    Background: #a45bff;
     Visible: false;
+    Background: #cba0ff;
+
+    Group {
+      Anchor: (Full: 2);
+      Background: "Water.png";
+    }
+
+    Label {
+      Anchor: (Bottom: 8, Height: 16, Horizontal: 4);
+      Style: (...@Quality, TextColor: #cba0ff);
+      Text: %server.tinyFishing.quality.epic;
+    }
   }
 
-  Group #BorderLegendary {
+  Group #Legendary {
     Anchor: (Full: 0);
-    Background: #f0c24b;
     Visible: false;
+    Background: #ffcd70;
+
+    Group {
+      Anchor: (Full: 2);
+      Background: "Water.png";
+    }
+
+    Label {
+      Anchor: (Bottom: 8, Height: 16, Horizontal: 4);
+      Style: (...@Quality, TextColor: #ffcd70);
+      Text: %server.tinyFishing.quality.legendary;
+    }
   }
 
-  Group {
-    Anchor: (Left: 3, Top: 3, Right: 3, Bottom: 3);
-    Background: #101b29(0.92);
-  }
+  Group #Catch {
+    Anchor: (Full: 0);
+    Visible: false;
 
-  Group {
-    Anchor: (Left: 18, Top: 18, Right: 18, Height: 128);
-    Background: #0b1420(0.56);
-
-    Group #UnknownPlate {
-      Anchor: (Left: 31, Top: 19, Width: 94, Height: 94);
-      Background: #0f1824(0.88);
-      Visible: false;
+    Label #Number {
+      Anchor: (Left: 9, Top: 6, Width: 40, Height: 16);
+      Style: (FontSize: 11, TextColor: #91b6c8, RenderBold: true, VerticalAlignment: Center);
     }
 
     AssetImage #Icon {
-      Anchor: (Left: 31, Top: 19, Width: 94, Height: 94);
-      FallbackTexturePath: "../Pages/Memories/MissingIcon.png";
+      Anchor: (Left: 39, Top: 2, Width: 86, Height: 86);
+      FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
     }
-
-    Label #QuestionMark {
-      Visible: false;
-      Anchor: (Full: 0);
-      Style: @QuestionStyle;
-      Text: "?";
-    }
-  }
-
-  Group #Details {
-    Anchor: (Left: 18, Top: 156, Right: 18, Height: 36);
-    LayoutMode: Middle;
-    Visible: true;
 
     Label #Name {
-      Anchor: (Height: 32);
-      Style: @FishNameStyle;
-      Text: "";
+      Anchor: (Horizontal: 6, Top: 83, Height: 36);
+      Style: (
+        FontSize: 14, RenderBold: true, TextColor: #eef7f7, Wrap: true,
+        HorizontalAlignment: Center, VerticalAlignment: Center
+      );
+    }
+
+    Group #Location {
+      Anchor: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
     }
   }
 }

@@ -9,6 +9,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Map;
 
 public final class FishingPlayerDataComponent implements Component<EntityStore> {
@@ -153,7 +154,7 @@ public final class FishingPlayerDataComponent implements Component<EntityStore> 
         if (quality == null) {
             return -1;
         }
-        return switch (quality.toLowerCase()) {
+        return switch (quality.toLowerCase(Locale.ROOT)) {
             case "common" -> 0;
             case "uncommon" -> 1;
             case "rare" -> 2;

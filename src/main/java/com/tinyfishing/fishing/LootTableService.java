@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -92,7 +93,7 @@ public final class LootTableService {
             return new FishCatchProfile(fishDefinition.itemId(), null, fishDefinition.id(), fishDefinition.displayName(), normalizeQuality(fishDefinition.rarity()));
         }
 
-        return new FishCatchProfile(fishDefinition.itemId(), state, fishDefinition.id(), fishDefinition.displayName(), state.toLowerCase());
+        return new FishCatchProfile(fishDefinition.itemId(), state, fishDefinition.id(), fishDefinition.displayName(), state.toLowerCase(Locale.ROOT));
     }
 
     private String rollVanillaFishState(Item item, Random randomSource) {
@@ -159,7 +160,7 @@ public final class LootTableService {
     }
 
     private String normalizeQuality(String quality) {
-        return quality == null ? "common" : quality.toLowerCase();
+        return quality == null ? "common" : quality.toLowerCase(Locale.ROOT);
     }
 
     private WeightedFishingEntry choose(List<WeightedFishingEntry> entries, Random randomSource) {

@@ -1,39 +1,39 @@
 import org.gradle.api.tasks.Copy
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
-import java.util.Properties
-import java.util.zip.ZipFile
+import java.util.jar.JarFile
 
 plugins {
     java
 }
 
 group = "com.tinyfishing"
-version = "1.0"
+version = "1.1.0"
+
+val userHome = System.getProperty("user.home")
+val hytaleDir = when {
+    System.getProperty("os.name").startsWith("Windows") -> "${System.getenv("APPDATA")}/Hytale"
+    System.getProperty("os.name").startsWith("Mac") -> "$userHome/Library/Application Support/Hytale"
+    else -> "${System.getenv("XDG_DATA_HOME") ?: "$userHome/.local/share"}/Hytale"
+}
 
 val hytaleServerJar = file(
     System.getProperty("hytale.server.jar")
-        ?: "${System.getProperty("user.home")}/Library/Application Support/Hytale/install/release/package/game/latest/Server/HytaleServer.jar"
+        ?: "$hytaleDir/install/release/package/game/latest/Server/HytaleServer.jar"
 )
 
 val hytaleSaveModsDir = file(
     System.getProperty("hytale.save.mods.dir")
-        ?: "${System.getProperty("user.home")}/Library/Application Support/Hytale/UserData/Saves/TestWorld/mods"
+        ?: "$hytaleDir/UserData/Saves/TestWorld/mods"
 )
 
 fun readHytaleServerVersion(serverJar: File): String {
     require(serverJar.exists()) {
-        "Missing Hytale server jar: ${serverJar.absolutePath}"
+        "Missing Hytale server jar at $serverJar. Set -Dhytale.server.jar=/path/to/HytaleServer.jar"
     }
 
-    ZipFile(serverJar).use { zipFile ->
-        val versionEntry = zipFile.getEntry("META-INF/maven/com.hypixel.hytale/Server/pom.properties")
-            ?: error("Could not locate Hytale server version metadata in ${serverJar.absolutePath}")
-        zipFile.getInputStream(versionEntry).use { inputStream ->
-            val properties = Properties()
-            properties.load(inputStream)
-            return properties.getProperty("version")
-                ?: error("Missing Hytale server version in ${serverJar.absolutePath}")
-        }
+    JarFile(serverJar).use { jar ->
+        return jar.manifest.mainAttributes.getValue("Implementation-Version")
+            ?: error("Missing Hytale server version in $serverJar")
     }
 }
 
@@ -50,7 +50,6 @@ repositories {
 }
 
 dependencies {
-    implementation("org.mongodb:bson:4.11.1")
     compileOnly(files(hytaleServerJar))
     testImplementation(files(hytaleServerJar))
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
@@ -64,6 +63,8 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.processResources {
     val releaseVersion = project.version.toString()
+    inputs.property("version", releaseVersion)
+    inputs.property("serverVersion", hytaleServerVersion)
     filesMatching("manifest.json") {
         expand(
             "version" to releaseVersion,
@@ -74,6 +75,13 @@ tasks.processResources {
 
 tasks.test {
     useJUnitPlatform()
+    systemProperty("hytale.server.version", hytaleServerVersion)
+    val assets = file(System.getProperty("hytale.assets")
+        ?: hytaleServerJar.parentFile.parentFile.resolve("Assets.zip").absolutePath)
+    if (assets.isFile) {
+        systemProperty("hytale.assets", assets.absolutePath)
+        inputs.property("assetsModified", assets.lastModified())
+    }
     systemProperty("java.util.logging.manager", "com.hypixel.hytale.logger.backend.HytaleLogManager")
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL

@@ -154,7 +154,7 @@
   {
     "id": "jellyfish_man_of_war",
     "itemId": "Fish_Jellyfish_Man_Of_War_Item",
-    "displayName": "Man O' War",
+    "displayName": "Man Of War",
     "rarity": "legendary",
     "xp": 26,
     "codexEntryId": "jellyfish_man_of_war"
@@ -206,5 +206,37 @@
     "rarity": "rare",
     "xp": 24,
     "codexEntryId": "salmon"
+  },
+  {
+    "id": "crab",
+    "itemId": "Fish_Crab_Item",
+    "displayName": "Crab",
+    "rarity": "legendary",
+    "xp": 20,
+    "codexEntryId": "crab"
+  },
+  {
+    "id": "shark_hammerhead",
+    "itemId": "Fish_Shark_Hammerhead_Item",
+    "displayName": "Hammerhead Shark",
+    "rarity": "legendary",
+    "xp": 30,
+    "codexEntryId": "shark_hammerhead"
+  },
+  {
+    "id": "whale_humpback",
+    "itemId": "Fish_Whale_Humpback_Item",
+    "displayName": "Humpback Whale",
+    "rarity": "legendary",
+    "xp": 30,
+    "codexEntryId": "whale_humpback"
+  },
+  {
+    "id": "shellfish_lava",
+    "itemId": "Fish_Shellfish_Lava_Item",
+    "displayName": "Lava Coelacanth",
+    "rarity": "legendary",
+    "xp": 26,
+    "codexEntryId": "shellfish_lava"
   }
 ]

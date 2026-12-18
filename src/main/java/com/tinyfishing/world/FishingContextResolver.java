@@ -6,21 +6,21 @@ import com.tinyfishing.item.RodDefinition;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.util.ChunkUtil;
-import com.hypixel.hytale.math.vector.Vector3d;
-import com.hypixel.hytale.math.vector.Vector3i;
 import com.hypixel.hytale.server.core.asset.type.environment.config.Environment;
 import com.hypixel.hytale.server.core.asset.type.fluid.Fluid;
-import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.ItemStack;
-import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk;
+import com.hypixel.hytale.server.core.universe.world.chunk.section.EnvironmentSection;
+import com.hypixel.hytale.server.core.universe.world.chunk.section.FluidSection;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.joml.Vector3d;
+import org.joml.Vector3i;
 
 public final class FishingContextResolver {
     private static final String WATER_FLUID_ID = "Water";
@@ -38,7 +38,7 @@ public final class FishingContextResolver {
         Map<String, FishingRegionDefinition> regionsByEnvironmentId = new java.util.HashMap<>();
         for (FishingRegionDefinition region : fishingRegions) {
             for (String environmentId : region.environmentIds()) {
-                regionsByEnvironmentId.put(environmentId, region);
+                regionsByEnvironmentId.put(environmentId.toLowerCase(Locale.ROOT), region);
             }
         }
 
@@ -47,129 +47,54 @@ public final class FishingContextResolver {
         this.fishingRegions = List.copyOf(fishingRegions);
     }
 
-    public Optional<FishingCastContext> resolveContext(Ref<EntityStore> playerEntityRef, String heldItemId, Vector3i initialTargetBlock) {
-        return resolveContext(playerEntityRef, heldItemId, initialTargetBlock, null);
+    public double castRange(String itemId) {
+        RodDefinition rod = itemId == null ? null : rodsByItemId.get(itemId);
+        return rod == null ? 0 : rod.castRange();
+    }
+
+    public Optional<FishingCastContext> resolveContext(Ref<EntityStore> playerEntityRef, String heldItemId, Vector3i targetBlock) {
+        return resolveContext(playerEntityRef, heldItemId, targetBlock, null);
     }
 
     public Optional<FishingCastContext> resolveContext(
         Ref<EntityStore> playerEntityRef,
         String heldItemId,
-        Vector3i initialTargetBlock,
-        Vector3d preciseTargetPosition
-    ) {
-        Store<EntityStore> store = playerEntityRef.getStore();
-        Player player = store.getComponent(playerEntityRef, Player.getComponentType());
-        if (player == null) {
-            return Optional.empty();
-        }
-
-        RodDefinition rod = resolveHeldRod(player, heldItemId);
-        if (rod == null) {
-            return Optional.empty();
-        }
-
-        TransformComponent transform = store.getComponent(playerEntityRef, TransformComponent.getComponentType());
-        if (transform == null) {
-            return Optional.empty();
-        }
-
-        return resolveContextAtBlock(player, rod, transform, initialTargetBlock, preciseTargetPosition);
-    }
-
-    private RodDefinition resolveHeldRod(Player player, String heldItemId) {
-        if (heldItemId != null) {
-            RodDefinition eventRod = rodsByItemId.get(heldItemId);
-            if (eventRod != null) {
-                return eventRod;
-            }
-        }
-
-        var inventory = player.getInventory();
-        if (inventory == null) {
-            return null;
-        }
-
-        RodDefinition activeToolRod = resolveRod(inventory.getActiveToolItem());
-        if (activeToolRod != null) {
-            return activeToolRod;
-        }
-
-        RodDefinition toolsItemRod = resolveRod(inventory.getToolsItem());
-        if (toolsItemRod != null) {
-            return toolsItemRod;
-        }
-
-        RodDefinition itemInHandRod = resolveRod(inventory.getItemInHand());
-        if (itemInHandRod != null) {
-            return itemInHandRod;
-        }
-
-        RodDefinition hotbarRod = resolveRod(inventory.getActiveHotbarItem());
-        if (hotbarRod != null) {
-            return hotbarRod;
-        }
-
-        RodDefinition scannedToolRod = scanContainerForRod(inventory.getTools());
-        if (scannedToolRod != null) {
-            return scannedToolRod;
-        }
-
-        return scanContainerForRod(inventory.getHotbar());
-    }
-
-    private RodDefinition resolveRod(ItemStack itemStack) {
-        if (itemStack == null || itemStack.isEmpty()) {
-            return null;
-        }
-
-        return rodsByItemId.get(itemStack.getItemId());
-    }
-
-    private RodDefinition scanContainerForRod(ItemContainer itemContainer) {
-        if (itemContainer == null) {
-            return null;
-        }
-
-        for (short slot = 0; slot < itemContainer.getCapacity(); slot++) {
-            RodDefinition rod = resolveRod(itemContainer.getItemStack(slot));
-            if (rod != null) {
-                return rod;
-            }
-        }
-
-        return null;
-    }
-
-    private Optional<FishingCastContext> resolveContextAtBlock(
-        Player player,
-        RodDefinition rod,
-        TransformComponent transform,
         Vector3i targetBlock,
         Vector3d preciseTargetPosition
     ) {
-        if (targetBlock == null) {
+        Store<EntityStore> store = playerEntityRef.getStore();
+        var heldItem = InventoryComponent.getItemInHand(store, playerEntityRef);
+        if (heldItem == null || heldItem.isEmpty() || !heldItem.getItemId().equals(heldItemId)) {
             return Optional.empty();
         }
 
-        if (transform.getPosition().distanceTo(targetBlock) > rod.castRange()) {
+        RodDefinition rod = rodsByItemId.get(heldItemId);
+        TransformComponent transform = store.getComponent(playerEntityRef, TransformComponent.getComponentType());
+        if (rod == null || transform == null || targetBlock == null) {
             return Optional.empty();
         }
 
-        WorldChunk chunk = player.getWorld().getChunkIfLoaded(ChunkUtil.indexChunkFromBlock(targetBlock.getX(), targetBlock.getZ()));
-        if (chunk == null) {
+        Vector3d targetPosition = buildTargetPosition(targetBlock, preciseTargetPosition);
+        if (transform.getPosition().distance(targetPosition) > rod.castRange()) {
             return Optional.empty();
         }
 
-        int localX = ChunkUtil.localCoordinate(targetBlock.getX());
-        int localZ = ChunkUtil.localCoordinate(targetBlock.getZ());
-        int fluidId = player.getWorld().getFluidId(targetBlock.getX(), targetBlock.getY(), targetBlock.getZ());
-        Fluid fluid = Fluid.getAssetMap().getAsset(fluidId);
-        String fluidKey = fluid == null ? null : fluid.getId();
-        if (fluidKey == null || !fluidKey.startsWith(WATER_FLUID_ID)) {
+        var chunks = store.getExternalData().getWorld().getChunkStore();
+        var section = chunks.getChunkSectionReferenceAtBlock(targetBlock.x, targetBlock.y, targetBlock.z);
+        if (section == null || !section.isValid()) {
             return Optional.empty();
         }
 
-        int environmentIndex = chunk.getBlockChunk().getEnvironment(localX, targetBlock.getY(), localZ);
+        var fluids = chunks.getStore().getComponent(section, FluidSection.getComponentType());
+        var environments = chunks.getStore().getComponent(section, EnvironmentSection.getComponentType());
+        int x = ChunkUtil.localCoordinate(targetBlock.x);
+        int y = ChunkUtil.localCoordinate(targetBlock.y);
+        int z = ChunkUtil.localCoordinate(targetBlock.z);
+        if (fluids == null || environments == null || !isWater(fluids.getFluidId(x, y, z))) {
+            return Optional.empty();
+        }
+
+        int environmentIndex = environments.get(x, y, z);
         Environment environment = Environment.getAssetMap().getAsset(environmentIndex);
         String environmentId = environment == null ? null : environment.getId();
         FishingRegionDefinition region = resolveRegion(environmentId);
@@ -177,43 +102,45 @@ public final class FishingContextResolver {
             return Optional.empty();
         }
 
-        Vector3d targetPosition = buildTargetPosition(targetBlock, preciseTargetPosition);
         return Optional.of(new FishingCastContext(rod, region, targetBlock, targetPosition, environmentId));
     }
 
-    private Vector3d buildTargetPosition(Vector3i targetBlock, Vector3d preciseTargetPosition) {
-        if (preciseTargetPosition == null) {
-            return new Vector3d(targetBlock).add(0.5, 0.78, 0.5);
+    public static boolean isWater(int fluidId) {
+        Fluid fluid = Fluid.getAssetMap().getAsset(fluidId);
+        return fluid != null && fluid.getId() != null && fluid.getId().startsWith(WATER_FLUID_ID);
+    }
+
+    static Vector3d buildTargetPosition(Vector3i block, Vector3d hit) {
+        if (hit == null || !hit.isFinite()) {
+            return new Vector3d(block).add(0.5, 0.78, 0.5);
         }
-
-        // Keep the bobber inside the targeted water block while preserving the clicked hit point.
-        Vector3d targetPosition = preciseTargetPosition.clone();
-        targetPosition.setX(clamp(targetPosition.getX(), targetBlock.getX() + 0.15, targetBlock.getX() + 0.85));
-        targetPosition.setY(targetBlock.getY() + 0.78);
-        targetPosition.setZ(clamp(targetPosition.getZ(), targetBlock.getZ() + 0.15, targetBlock.getZ() + 0.85));
-        return targetPosition;
+        return new Vector3d(
+            Math.clamp(hit.x, block.x + 0.15, block.x + 0.85),
+            block.y + 0.78,
+            Math.clamp(hit.z, block.z + 0.15, block.z + 0.85)
+        );
     }
 
-    private double clamp(double value, double min, double max) {
-        return Math.max(min, Math.min(max, value));
-    }
-
-    private FishingRegionDefinition resolveRegion(String environmentId) {
-        FishingRegionDefinition exactRegion = regionsByEnvironmentId.get(environmentId);
+    FishingRegionDefinition resolveRegion(String environmentId) {
+        if (environmentId == null || environmentId.isBlank()) {
+            return null;
+        }
+        String normalizedEnvironmentId = environmentId.toLowerCase(Locale.ROOT);
+        FishingRegionDefinition exactRegion = regionsByEnvironmentId.get(normalizedEnvironmentId);
         if (exactRegion != null) {
             return exactRegion;
         }
 
-        if (environmentId == null || environmentId.isBlank()) {
+        String zonePrefix = extractZonePrefix(normalizedEnvironmentId);
+        if (zonePrefix == null) {
             return null;
         }
-
-        String normalizedEnvironmentId = environmentId.toLowerCase();
-        String zonePrefix = extractZonePrefix(normalizedEnvironmentId);
-        FishingRegionDefinition bestFallback = null;
-        int bestScore = 0;
+        // A zone name alone should use its default pool, regardless of table order.
+        FishingRegionDefinition bestFallback = regionsByEnvironmentId.get("env_" + zonePrefix);
+        int bestScore = 1;
+        Set<String> environmentTokens = tokenizeEnvironmentId(normalizedEnvironmentId);
         for (FishingRegionDefinition region : fishingRegions) {
-            int score = scoreFallbackRegion(region, normalizedEnvironmentId, zonePrefix);
+            int score = scoreFallbackRegion(region, environmentTokens, zonePrefix);
             if (score > bestScore) {
                 bestScore = score;
                 bestFallback = region;
@@ -223,16 +150,15 @@ public final class FishingContextResolver {
         return bestFallback;
     }
 
-    private int scoreFallbackRegion(FishingRegionDefinition region, String environmentId, String zonePrefix) {
-        String regionZonePrefix = extractZonePrefix(region.regionId().toLowerCase());
-        if (zonePrefix != null && !zonePrefix.equals(regionZonePrefix)) {
+    private int scoreFallbackRegion(FishingRegionDefinition region, Set<String> environmentTokens, String zonePrefix) {
+        String regionZonePrefix = extractZonePrefix(region.regionId().toLowerCase(Locale.ROOT));
+        if (!zonePrefix.equals(regionZonePrefix)) {
             return 0;
         }
 
-        Set<String> environmentTokens = tokenizeEnvironmentId(environmentId);
         int bestScore = 0;
         for (String configuredEnvironmentId : region.environmentIds()) {
-            int score = countSharedTokens(environmentTokens, tokenizeEnvironmentId(configuredEnvironmentId.toLowerCase()));
+            int score = countSharedTokens(environmentTokens, tokenizeEnvironmentId(configuredEnvironmentId.toLowerCase(Locale.ROOT)));
             if (score > bestScore) {
                 bestScore = score;
             }

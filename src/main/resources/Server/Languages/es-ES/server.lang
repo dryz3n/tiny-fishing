@@ -1,0 +1,37 @@
+items.TinyFishing_Rod.name = Caña de pescar
+items.TinyFishing_Rod.description = Lanza al agua y recoge al oír el chapoteo. Apunta fuera del agua para abrir el códice.
+items.TinyFishing_Bobber_Item.name = Flotador de pesca
+items.TinyFishing_Bobber_Item.description = Un pequeño flotador rojo y blanco.
+
+tinyFishing.title = Códice de pesca
+tinyFishing.found = Descubiertos
+tinyFishing.close = Cerrar
+tinyFishing.newFish = Nueva captura
+tinyFishing.newBest = Nueva mejor calidad
+tinyFishing.commands.tf = Comandos de Tiny Fishing
+tinyFishing.commands.codex = Abrir el códice de pesca
+tinyFishing.commands.reset = Borrar todos los descubrimientos y las mejores calidades
+tinyFishing.quality.common = Común
+tinyFishing.quality.uncommon = Poco común
+tinyFishing.quality.rare = Rara
+tinyFishing.quality.epic = Épica
+tinyFishing.quality.legendary = Legendaria
+
+tinyFishing.region.zone1_plains = Z1 · Llanuras
+tinyFishing.region.zone1_highlands = Z1 · Bosques, montañas y bosques otoñales
+tinyFishing.region.zone1_swamps = Z1 · Pantanos y Azure
+tinyFishing.region.zone1_shores = Z1 · Costa
+tinyFishing.region.zone2_shores = Z2 · Costa
+tinyFishing.region.zone2_savanna = Z2 · Sabana
+tinyFishing.region.zone2_desert_oasis = Z2 · Desiertos y oasis
+tinyFishing.region.portal_oasis = Valle del Jinete del Viento
+tinyFishing.region.zone3_shores = Z3 · Costa
+tinyFishing.region.zone3_tundra = Z3 · Tundra
+tinyFishing.region.zone3_highlands = Z3 · Bosques y montañas
+tinyFishing.region.zone3_glacial = Z3 · Glaciares
+tinyFishing.region.zone3_caves = Z3 · Cuevas
+tinyFishing.region.zone3_volcanic_caves = Z3 · Cuevas volcánicas
+tinyFishing.region.zone0_temperate = Océano templado
+tinyFishing.region.zone0_warm = Océano cálido
+tinyFishing.region.zone0_cold = Océano frío
+tinyFishing.region.zone4_volcanic = Z4 · Aguas volcánicas

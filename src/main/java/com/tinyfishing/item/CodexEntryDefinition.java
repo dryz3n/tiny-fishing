@@ -4,6 +4,9 @@ public record CodexEntryDefinition(
     String id,
     String displayName,
     String iconPath,
-    String hint
+    String nameKey
 ) {
+    public String silhouettePath() {
+        return "UI/Custom/TinyFishing/Silhouettes/" + id + ".png";
+    }
 }
