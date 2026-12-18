@@ -5,22 +5,34 @@ $C = "../Common.ui";
   RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center
 );
 
+@Mystery = LabelStyle(
+  FontName: "Secondary", FontSize: 24, RenderBold: true,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+
 Group {
   Anchor: (Width: 164, Height: 144, Right: 10, Bottom: 10);
   Background: #263f52;
 
   Group #Hidden {
     Anchor: (Full: 1);
-    Background: #112639;
+    Background: "DeepWater.png";
 
     AssetImage #Silhouette {
-      Anchor: (Top: 3, Left: 35, Width: 92, Height: 92);
-      FallbackTexturePath: "UI/Custom/TinyFishing/Water.png";
+      Anchor: (Top: 15, Left: 17, Width: 128, Height: 112);
+      FallbackTexturePath: "UI/Custom/TinyFishing/DeepWater.png";
     }
 
-    Label #Habitat {
-      Anchor: (Horizontal: 5, Top: 92, Height: 40);
-      Style: (FontSize: 13, TextColor: #94b5c5, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+    Label {
+      Anchor: (Horizontal: 0, Top: 53, Height: 40);
+      Style: (...@Mystery, TextColor: #102737);
+      Text: "?";
+    }
+
+    Label {
+      Anchor: (Horizontal: 0, Top: 51, Height: 40);
+      Style: (...@Mystery, TextColor: #d3efef);
+      Text: "?";
     }
   }
 
@@ -109,14 +121,14 @@ Group {
     }
   }
 
-  Label #Number {
-    Anchor: (Left: 9, Top: 6, Width: 40, Height: 16);
-    Style: (FontSize: 11, TextColor: #91b6c8, RenderBold: true, VerticalAlignment: Center);
-  }
-
   Group #Catch {
     Anchor: (Full: 0);
     Visible: false;
+
+    Label #Number {
+      Anchor: (Left: 9, Top: 6, Width: 40, Height: 16);
+      Style: (FontSize: 11, TextColor: #91b6c8, RenderBold: true, VerticalAlignment: Center);
+    }
 
     AssetImage #Icon {
       Anchor: (Left: 39, Top: 2, Width: 86, Height: 86);
@@ -130,10 +142,10 @@ Group {
         HorizontalAlignment: Center, VerticalAlignment: Center
       );
     }
-  }
 
-  Group #Location {
-    Anchor: (Full: 0);
-    TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+    Group #Location {
+      Anchor: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+    }
   }
 }

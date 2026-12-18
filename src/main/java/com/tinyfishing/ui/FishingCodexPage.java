@@ -63,20 +63,19 @@ public final class FishingCodexPage extends BasicCustomUIPage {
             var entry = codex.entries().get(index);
             var slot = entry.slot();
             String card = "#FishList[" + index + "] #";
-            var habitats = entry.habitats().stream().map(regionName).toList();
             ui.append("#FishList", CARD_PATH);
-            ui.set(card + "Number.Text", String.format(Locale.ROOT, "%02d", index + 1));
-            ui.set(card + "Location.TooltipText", String.join("\n", habitats));
 
             if (!data.hasDiscovered(slot.id())) {
-                ui.set(card + "Silhouette.AssetPath", FishSilhouette.path(slot));
-                ui.set(card + "Habitat.Text", habitats.getFirst());
+                ui.set(card + "Silhouette.AssetPath", slot.silhouettePath());
                 continue;
             }
 
+            var habitats = entry.habitats().stream().map(regionName).toList();
             String best = data.getBestCatchQuality(slot.id());
             ui.set(card + "Hidden.Visible", false);
             ui.set(card + "Catch.Visible", true);
+            ui.set(card + "Number.Text", String.format(Locale.ROOT, "%02d", index + 1));
+            ui.set(card + "Location.TooltipText", String.join("\n", habitats));
             ui.set(card + "Name.Text", Message.translation(slot.nameKey()));
             ui.set(card + "Icon.AssetPath", slot.iconPath());
             ui.set(card + qualitySelector(best == null ? entry.rarity() : best) + ".Visible", true);

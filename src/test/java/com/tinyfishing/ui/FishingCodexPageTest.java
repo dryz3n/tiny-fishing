@@ -26,17 +26,15 @@ class FishingCodexPageTest {
     }
 
     @Test
-    void emptyCodexGivesLocationHintsWithoutRevealingCatches() {
+    void emptyCodexShowsOnlyTheMatchingSilhouettes() {
         var commands = render(new FishingPlayerDataComponent());
         assertEquals(30, commands.stream().filter(c -> c.type == CustomUICommandType.Append && "#FishList".equals(c.selector)).count());
-        assertEquals(30, commands.stream().filter(c -> c.selector != null && c.selector.endsWith("Habitat.Text")).count());
+        assertEquals(30, commands.stream().filter(c -> c.selector != null && c.selector.startsWith("#FishList[")).count());
         for (int i = 0; i < codex.entries().size(); i++) {
             String selector = "#FishList[" + i + "] #Silhouette.AssetPath";
-            String path = FishSilhouette.path(codex.entries().get(i).slot());
+            String path = codex.entries().get(i).slot().silhouettePath();
             assertTrue(commands.stream().anyMatch(c -> selector.equals(c.selector) && c.data.contains(path)), path);
         }
-        assertFalse(commands.stream().anyMatch(c -> c.selector != null && c.selector.endsWith("Icon.AssetPath")));
-        assertFalse(commands.stream().anyMatch(c -> c.selector != null && c.selector.endsWith("#Name.Text")));
         assertTrue(commands.stream().anyMatch(c -> "#Summary.Text".equals(c.selector) && c.data.contains("0 / 30")));
     }
 
@@ -48,6 +46,9 @@ class FishingCodexPageTest {
         data.recordBestCatchQuality("minnow", "epic");
         data.recordBestCatchQuality("minnow", "rare");
         var commands = render(data);
+        assertEquals(List.of("#FishList[0] #Location.TooltipText", "#FishList[25] #Location.TooltipText"),
+            commands.stream().map(c -> c.selector).filter(s -> s != null && s.endsWith("Location.TooltipText")).toList());
+        assertTrue(commands.stream().anyMatch(c -> "#FishList[25] #Number.Text".equals(c.selector) && c.data.contains("26")));
         assertTrue(commands.stream().anyMatch(c -> "#FishList[0] #Epic.Visible".equals(c.selector)));
         assertTrue(commands.stream().anyMatch(c -> "#FishList[25] #Icon.AssetPath".equals(c.selector) && c.data.contains("Salmon.png")));
         assertFalse(commands.stream().anyMatch(c -> "#FishList[25] #Silhouette.AssetPath".equals(c.selector)));
@@ -73,6 +74,8 @@ class FishingCodexPageTest {
         String card = resources.loadRequired(path + "FishingCodexFishCard.ui");
         assertFalse(page.contains("tinyFishing.help"));
         assertFalse(card.contains("Unknown.png"));
+        assertFalse(card.contains("#Habitat"));
+        assertTrue(card.contains("Text: \"?\";"));
         var data = new FishingPlayerDataComponent();
         var commands = new java.util.ArrayList<>(render(data));
         codex.entries().forEach(e -> data.discover(e.slot().id()));
