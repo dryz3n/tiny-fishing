@@ -54,7 +54,7 @@ public final class TinyFishingConfigValidator {
             require(hasText(entry.id()), "Codex entry ids must be non-empty.");
             require(hasText(entry.displayName()), "Codex entry '" + entry.id() + "' must have a displayName.");
             require(hasText(entry.iconPath()), "Codex entry '" + entry.id() + "' must have an iconPath.");
-            require(hasText(entry.hint()), "Codex entry '" + entry.id() + "' must have a hint.");
+            require(hasText(entry.nameKey()), "Codex entry '" + entry.id() + "' must have a nameKey.");
             require(entryIds.add(entry.id()), "Duplicate codex entry id: " + entry.id());
         }
 

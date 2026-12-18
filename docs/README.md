@@ -8,7 +8,8 @@
 
 ## Quick Links
 
-- `release/RELEASE_NOTES_1.0.md`
+- [Tiny Fishing 1.1.0](release/RELEASE_NOTES_1.1.0.md)
+- [Tiny Fishing 1.0](release/RELEASE_NOTES_1.0.md)
 - `dev/DESIGN.md`
 - `dev/CONTENT_GUIDE.md`
 - `dev/TECHNICAL.md`

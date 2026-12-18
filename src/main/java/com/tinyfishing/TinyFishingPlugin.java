@@ -108,7 +108,7 @@ public final class TinyFishingPlugin extends JavaPlugin {
     }
 
     public FishingCodexPage createCodexPage(PlayerRef playerRef, Ref<EntityStore> playerEntityRef, Store<EntityStore> store) {
-        return new FishingCodexPage(playerRef, playerEntityRef, store, fishingPlayerDataType, runtime.config());
+        return new FishingCodexPage(playerRef, playerEntityRef, store, fishingPlayerDataType, runtime.codexService());
     }
 
     public void openCodexPage(Ref<EntityStore> playerEntityRef, Store<EntityStore> store) {
@@ -127,14 +127,13 @@ public final class TinyFishingPlugin extends JavaPlugin {
 
     private RuntimeContext loadRuntimeContext() {
         TinyFishingConfig config = Objects.requireNonNull(configLoader.loadBundled(), "Tiny Fishing config must load.");
-        CodexService codexService = new CodexService(config.codexEntries());
+        CodexService codexService = new CodexService(config);
         FishingContextResolver fishingContextResolver = new FishingContextResolver(config.rods(), config.fishingRegions());
         LootTableService lootTableService = new LootTableService(config.fishDefinitions(), config.fishingRegions(), config.prizeItems());
         FishingService fishingService = new FishingService(
             getLogger(),
             fishingBobberType,
             fishingPlayerDataType,
-            config,
             codexService,
             fishingContextResolver,
             lootTableService

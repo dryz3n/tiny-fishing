@@ -1,31 +1,8 @@
 $C = "../Common.ui";
 
-@TitleStyle = LabelStyle(
-  FontSize: 30,
-  TextColor: #eef6ff,
-  FontName: "Secondary",
-  RenderBold: true,
-  LetterSpacing: 0.12
-);
-
-@BodyStyle = LabelStyle(
-  FontSize: 14,
-  TextColor: #aebfd1,
-  Wrap: true
-);
-
-@CaptionStyle = LabelStyle(
-  FontSize: 12,
-  TextColor: #8fa4ba,
-  RenderBold: true,
-  LetterSpacing: 0.15
-);
-
-@SummaryStyle = LabelStyle(
-  FontSize: 22,
-  TextColor: #eef6ff,
-  FontName: "Secondary",
-  RenderBold: true
+@Caption = LabelStyle(
+  FontSize: 12, RenderBold: true, RenderUppercase: true,
+  LetterSpacing: 1, TextColor: #87e3ce, VerticalAlignment: Center
 );
 
 Group #CodexRoot {
@@ -34,64 +11,85 @@ Group #CodexRoot {
 
   Group {
     Anchor: (Full: 0);
-    Background: #04070d(0.68);
+    Background: #040c16(0.65);
   }
 
   Group {
-    Anchor: (Width: 980, Height: 680);
+    Anchor: (Width: 904, Height: 624);
+    Background: #325569;
+    Padding: (Full: 2);
     LayoutMode: Top;
-    Padding: (Full: 22);
-    Background: #0b1420(0.97);
 
     Group {
-      Anchor: (Height: 72);
-      LayoutMode: Left;
+      Anchor: (Height: 100);
+      Background: "Dusk.png";
 
-      Group {
-        Anchor: (Width: 640, Height: 72, Right: 18);
-        LayoutMode: Top;
-
-        Label {
-          Anchor: (Height: 36);
-          Style: @TitleStyle;
-          Text: "Fishing Codex";
-        }
-
+      Label {
+        Anchor: (Left: 26, Top: 20, Width: 220, Height: 18);
+        Style: @Caption;
+        Text: "Tiny Fishing";
       }
 
-      Group {
-        Anchor: (Width: 300, Height: 62, Top: 4);
-        Padding: (Left: 16, Top: 10, Right: 16, Bottom: 10);
-        LayoutMode: Top;
-        Background: #101b29(0.96);
-
-        Label {
-          Anchor: (Height: 16);
-          Style: @CaptionStyle;
-          Text: "Discovered";
-        }
-
-        Label #Summary {
-          Anchor: (Height: 26, Top: 2);
-          Style: @SummaryStyle;
-          Text: "0 / 0";
-        }
+      Label {
+        Anchor: (Left: 24, Top: 38, Width: 296, Height: 42);
+        Style: (FontName: "Secondary", FontSize: 30, RenderBold: true, TextColor: #fff3da, VerticalAlignment: Center);
+        Text: %server.tinyFishing.title;
       }
-    }
 
-    Group {
-      Anchor: (Height: 10);
+      Label #Summary {
+        Anchor: (Right: 26, Top: 17, Width: 144, Height: 32);
+        Style: (FontName: "Secondary", FontSize: 23, RenderBold: true, TextColor: #fff3da, HorizontalAlignment: End, VerticalAlignment: Center);
+      }
+
+      Label {
+        Anchor: (Right: 26, Top: 48, Width: 180, Height: 18);
+        Style: (...@Caption, HorizontalAlignment: End);
+        Text: %server.tinyFishing.found;
+      }
+
+      ProgressBar #Progress {
+        Anchor: (Right: 26, Top: 73, Width: 148, Height: 6);
+        Background: #294458;
+        BarTexturePath: "Fill.png";
+        Value: 0.0;
+      }
     }
 
     Group {
       FlexWeight: 1;
-      Background: #0d1825(0.54);
-      Padding: (Left: 10, Top: 10, Right: 2, Bottom: 10);
+      Background: #0c1c2b;
+      Padding: (Left: 12, Right: 6, Top: 14);
       LayoutMode: TopScrolling;
       ScrollbarStyle: $C.@DefaultScrollbarStyle;
 
       Group #FishList {
         LayoutMode: LeftCenterWrap;
+      }
+    }
+
+    Group {
+      Anchor: (Height: 44);
+      Background: #10283c;
+      Padding: (Horizontal: 20);
+      LayoutMode: Left;
+
+      Label {
+        FlexWeight: 1;
+        Style: (FontSize: 14, TextColor: #a7c7d4, VerticalAlignment: Center);
+        Text: %server.tinyFishing.help;
+      }
+
+      Label {
+        Anchor: (Width: 46, Height: 24, Top: 10);
+        Background: #27465c;
+        Style: (FontSize: 13, TextColor: #d3ebe9, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+        Text: "Esc";
+      }
+
+      Label {
+        Anchor: (Width: 52, Left: 8);
+        Style: (FontSize: 14, TextColor: #c1d8df, VerticalAlignment: Center);
+        Text: %server.tinyFishing.close;
       }
     }
   }

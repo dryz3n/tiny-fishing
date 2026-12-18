@@ -91,7 +91,7 @@ public final class TinyFishingConfigLoader {
                 document.getString("id").getValue(),
                 document.getString("displayName").getValue(),
                 document.getString("iconPath").getValue(),
-                document.getString("hint").getValue()
+                document.getString("nameKey").getValue()
             ));
         }
         return entries;

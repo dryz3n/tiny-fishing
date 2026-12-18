@@ -2,51 +2,51 @@ package com.tinyfishing.fishing;
 
 import com.tinyfishing.component.FishingBobberComponent;
 import com.tinyfishing.component.FishingPlayerDataComponent;
-import com.tinyfishing.config.TinyFishingConfig;
 import com.tinyfishing.item.CatchReward;
-import com.tinyfishing.item.CodexEntryDefinition;
-import com.tinyfishing.item.FishDefinition;
 import com.tinyfishing.loot.CatchType;
 import com.tinyfishing.world.FishingContextResolver;
 import com.hypixel.hytale.component.AddReason;
+import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.math.vector.Vector3d;
-import com.hypixel.hytale.math.vector.Vector3f;
-import com.hypixel.hytale.math.vector.Vector3i;
+import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle;
+import com.hypixel.hytale.protocol.SoundCategory;
 import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
-import com.hypixel.hytale.server.core.entity.ItemUtils;
 import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.entity.ItemUtils;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.modules.entity.component.EntityScaleComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.PickupItemComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
-import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.core.util.EventTitleUtil;
-import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.protocol.SoundCategory;
+import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.util.EventTitleUtil;
+import com.hypixel.hytale.server.core.util.TargetUtil;
+import java.time.Duration;
 import java.time.Instant;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Random;
-import java.util.Set;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
+import java.util.HashSet;
 import java.util.logging.Level;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+import org.joml.Vector3d;
+import org.joml.Vector3i;
 
 public final class FishingService {
     private static final String CAST_SPLASH_PARTICLE_ID = "Water_Can_Splash";
@@ -63,17 +63,12 @@ public final class FishingService {
     private static final String BOBBER_CAST_SOUND_EVENT_ID = "SFX_TinyFishing_BiteSplash";
     private static final String[] BITE_SOUND_EVENT_IDS = {"SFX_TinyFishing_BiteSplash", "SFX_Water_MoveIn", "SFX_Water_MoveOut", "SFX_Tool_Watering_Can_Water"};
     private static final String[] DISCOVERY_SOUND_EVENT_IDS = {"SFX_Discovery_Z1_Medium", "SFX_Discovery_Z1_Short", "SFX_Discovery_Z4_Medium"};
-    private static final String NEW_FISH_DISCOVERY_TITLE = "New Fish Discovered";
-    private static final String NEW_QUALITY_DISCOVERY_TITLE = "New Best Quality";
     private final HytaleLogger logger;
     private final ComponentType<EntityStore, FishingBobberComponent> bobberType;
     private final ComponentType<EntityStore, FishingPlayerDataComponent> dataType;
     private final CodexService codexService;
     private final FishingContextResolver contextResolver;
     private final LootTableService lootTableService;
-    private final Set<String> configuredRodItemIds;
-    private final Map<String, String> codexEntryIdsByFishId;
-    private final Map<String, CodexEntryDefinition> codexEntriesById;
     private final Map<UUID, FishingSession> sessionsByPlayerId = new ConcurrentHashMap<>();
     private final Map<UUID, ScheduledFuture<?>> biteTasksByPlayerId = new ConcurrentHashMap<>();
     private final Map<UUID, ScheduledFuture<?>> expiryTasksByPlayerId = new ConcurrentHashMap<>();
@@ -84,7 +79,6 @@ public final class FishingService {
         HytaleLogger logger,
         ComponentType<EntityStore, FishingBobberComponent> bobberType,
         ComponentType<EntityStore, FishingPlayerDataComponent> dataType,
-        TinyFishingConfig config,
         CodexService codexService,
         FishingContextResolver contextResolver,
         LootTableService lootTableService
@@ -95,9 +89,6 @@ public final class FishingService {
         this.codexService = codexService;
         this.contextResolver = contextResolver;
         this.lootTableService = lootTableService;
-        this.configuredRodItemIds = buildConfiguredRodItemIds(config);
-        this.codexEntryIdsByFishId = buildCodexEntryIdsByFishId(config);
-        this.codexEntriesById = buildCodexEntriesById(config);
     }
 
     public void shutdown() {
@@ -116,6 +107,9 @@ public final class FishingService {
         Vector3i targetBlock,
         Vector3d preciseTargetPosition
     ) {
+        if (!playerEntityRef.isValid()) {
+            return;
+        }
         Store<EntityStore> store = playerEntityRef.getStore();
         Player player = store.getComponent(playerEntityRef, Player.getComponentType());
         PlayerRef playerRef = store.getComponent(playerEntityRef, PlayerRef.getComponentType());
@@ -124,12 +118,16 @@ public final class FishingService {
         }
 
         FishingSession session = sessionsByPlayerId.get(playerRef.getUuid());
+        if (session != null && !session.getPlayerEntityRef().equals(playerEntityRef)) {
+            clearSessionForPlayer(playerRef);
+            return;
+        }
         if (session == null) {
-            handleInteractionCast(playerEntityRef, heldItemId, targetBlock, preciseTargetPosition, player, playerRef, store);
+            handleInteractionCast(playerEntityRef, heldItemId, targetBlock, preciseTargetPosition, playerRef, store);
             return;
         }
 
-        triggerBiteIfNeeded(store, player, playerRef, session);
+        triggerBiteIfNeeded(store, session);
         if (session.getState() == FishingSessionState.WAITING_FOR_BITE) {
             return;
         }
@@ -147,7 +145,6 @@ public final class FishingService {
         String heldItemId,
         Vector3i targetBlock,
         Vector3d preciseTargetPosition,
-        Player player,
         PlayerRef playerRef,
         Store<EntityStore> store
     ) {
@@ -157,8 +154,6 @@ public final class FishingService {
         }
 
         UUID playerId = playerRef.getUuid();
-        cleanupOrphanedBobbers(store);
-        clearSession(store, sessionsByPlayerId.get(playerId));
 
         FishingCastContext castContext = context.get();
         Instant now = Instant.now();
@@ -174,6 +169,9 @@ public final class FishingService {
         );
 
         spawnBobber(store, session);
+        if (session.getBobberRef() == null || !session.getBobberRef().isValid()) {
+            return;
+        }
         sessionsByPlayerId.put(playerId, session);
         scheduleBite(store, session);
         scheduleExpiry(store, session);
@@ -183,20 +181,17 @@ public final class FishingService {
         return sessionsByPlayerId.containsKey(playerUuid);
     }
 
-    public Vector3i resolveTargetWater(com.hypixel.hytale.component.CommandBuffer<EntityStore> commandBuffer, World world, Ref<EntityStore> playerEntityRef, float distance) {
+    public Vector3i resolveTargetWater(CommandBuffer<EntityStore> commandBuffer, World world,
+                                       Ref<EntityStore> playerEntityRef, String heldItemId) {
+        var look = TargetUtil.getLook(playerEntityRef, commandBuffer);
+        var position = look.getPosition();
+        var direction = look.getDirection();
         return TargetUtil.getTargetBlock(
-            world,
-            (blockId, fluidId) -> {
-                var fluid = com.hypixel.hytale.server.core.asset.type.fluid.Fluid.getAssetMap().getAsset(fluidId);
-                return fluid != null && fluid.getId() != null && fluid.getId().startsWith("Water");
-            },
-            com.hypixel.hytale.server.core.util.TargetUtil.getLook(playerEntityRef, commandBuffer).getPosition().x,
-            com.hypixel.hytale.server.core.util.TargetUtil.getLook(playerEntityRef, commandBuffer).getPosition().y,
-            com.hypixel.hytale.server.core.util.TargetUtil.getLook(playerEntityRef, commandBuffer).getPosition().z,
-            com.hypixel.hytale.server.core.util.TargetUtil.getLook(playerEntityRef, commandBuffer).getDirection().x,
-            com.hypixel.hytale.server.core.util.TargetUtil.getLook(playerEntityRef, commandBuffer).getDirection().y,
-            com.hypixel.hytale.server.core.util.TargetUtil.getLook(playerEntityRef, commandBuffer).getDirection().z,
-            distance
+            world.getChunkStore(),
+            (blockId, fluidId) -> FishingContextResolver.isWater(fluidId),
+            position.x, position.y, position.z,
+            direction.x, direction.y, direction.z,
+            contextResolver.castRange(heldItemId)
         );
     }
 
@@ -207,7 +202,7 @@ public final class FishingService {
             Player player = store.getComponent(playerEntityRef, Player.getComponentType());
             PlayerRef playerRef = store.getComponent(playerEntityRef, PlayerRef.getComponentType());
             if (player != null && playerRef != null) {
-                activateBite(store, player, playerRef, session);
+                activateBite(store, session);
             }
         }
     }
@@ -223,17 +218,19 @@ public final class FishingService {
         }
 
         FishingSession session = sessionsByPlayerId.get(playerRef.getUuid());
-        if (session != null && session.getPlayerEntityRef().isValid()) {
-            Store<EntityStore> store = session.getPlayerEntityRef().getStore();
-            runOnWorld(store, session, () -> clearSession(store, session));
+        if (session == null) {
             return;
         }
-
-        cancelTask(biteTasksByPlayerId.remove(playerRef.getUuid()));
-        cancelTask(expiryTasksByPlayerId.remove(playerRef.getUuid()));
-        if (session != null) {
-            sessionsByPlayerId.remove(playerRef.getUuid());
-            session.setState(FishingSessionState.EXPIRED);
+        // A disconnect can invalidate the player before the bobber leaves its world.
+        Ref<EntityStore> anchor = session.getBobberRef();
+        if (anchor == null || !anchor.isValid()) {
+            anchor = session.getPlayerEntityRef();
+        }
+        if (anchor.isValid()) {
+            Store<EntityStore> store = anchor.getStore();
+            runOnWorld(store, session, () -> clearSession(store, session));
+        } else {
+            expireSessionWithoutWorldAccess(session);
         }
     }
 
@@ -249,7 +246,7 @@ public final class FishingService {
             }
         }
 
-        store.forEachChunk((java.util.function.BiConsumer<com.hypixel.hytale.component.ArchetypeChunk<EntityStore>, com.hypixel.hytale.component.CommandBuffer<EntityStore>>) (chunk, commandBuffer) -> {
+        store.forEachChunk(ItemComponent.getComponentType(), (chunk, commandBuffer) -> {
             for (int entityIndex = 0; entityIndex < chunk.size(); entityIndex++) {
                 ItemComponent itemComponent = chunk.getComponent(entityIndex, ItemComponent.getComponentType());
                 if (itemComponent == null || itemComponent.getItemStack() == null) {
@@ -282,15 +279,15 @@ public final class FishingService {
         return CatchType.PRIZE;
     }
 
-    private void triggerBiteIfNeeded(Store<EntityStore> store, Player player, PlayerRef playerRef, FishingSession session) {
+    private void triggerBiteIfNeeded(Store<EntityStore> store, FishingSession session) {
         if (!session.shouldTriggerBite(Instant.now())) {
             return;
         }
 
-        activateBite(store, player, playerRef, session);
+        activateBite(store, session);
     }
 
-    private void activateBite(Store<EntityStore> store, Player player, PlayerRef playerRef, FishingSession session) {
+    private void activateBite(Store<EntityStore> store, FishingSession session) {
         if (session.getState() != FishingSessionState.WAITING_FOR_BITE) {
             return;
         }
@@ -303,10 +300,14 @@ public final class FishingService {
     private void scheduleBite(Store<EntityStore> store, FishingSession session) {
         UUID playerId = session.getPlayerUuid();
         cancelTask(biteTasksByPlayerId.remove(playerId));
-        long delayMillis = Math.max(0L, session.getBiteAt().toEpochMilli() - Instant.now().toEpochMilli());
+        long delayNanos = Duration.between(Instant.now(), session.getBiteAt()).toNanos();
         ScheduledFuture<?> future = scheduler.schedule(() -> runOnWorld(store, session, () -> {
             FishingSession current = sessionsByPlayerId.get(playerId);
             if (current != session) {
+                return;
+            }
+            if (!session.getPlayerEntityRef().isValid()) {
+                clearSession(store, session);
                 return;
             }
             Player player = store.getComponent(session.getPlayerEntityRef(), Player.getComponentType());
@@ -315,22 +316,22 @@ public final class FishingService {
                 clearSession(store, session);
                 return;
             }
-            triggerBiteIfNeeded(store, player, playerRef, session);
-        }), delayMillis, TimeUnit.MILLISECONDS);
+            triggerBiteIfNeeded(store, session);
+        }), delayNanos, TimeUnit.NANOSECONDS);
         biteTasksByPlayerId.put(playerId, future);
     }
 
     private void scheduleExpiry(Store<EntityStore> store, FishingSession session) {
         UUID playerId = session.getPlayerUuid();
         cancelTask(expiryTasksByPlayerId.remove(playerId));
-        long delayMillis = Math.max(0L, session.getReelWindowEndsAt().toEpochMilli() - Instant.now().toEpochMilli());
+        long delayNanos = Duration.between(Instant.now(), session.getReelWindowEndsAt()).toNanos();
         ScheduledFuture<?> future = scheduler.schedule(() -> runOnWorld(store, session, () -> {
             FishingSession current = sessionsByPlayerId.get(playerId);
             if (current != session) {
                 return;
             }
             clearSession(store, session);
-        }), delayMillis, TimeUnit.MILLISECONDS);
+        }), delayNanos, TimeUnit.NANOSECONDS);
         expiryTasksByPlayerId.put(playerId, future);
     }
 
@@ -351,7 +352,7 @@ public final class FishingService {
                 store,
                 new ItemStack(BOBBER_ITEM_ID, 1),
                 bobberPosition,
-                Vector3f.ZERO,
+                Rotation3f.ZERO,
                 0f,
                 0f,
                 0f
@@ -367,6 +368,9 @@ public final class FishingService {
             }
             holder.addComponent(bobberType, new FishingBobberComponent(bobberPosition, session.getPlayerEntityRef()));
             session.setBobberRef(store.addEntity(holder, AddReason.SPAWN));
+            if (session.getBobberRef() == null) {
+                return;
+            }
             ParticleUtil.spawnParticleEffect(CAST_SPLASH_PARTICLE_ID, bobberPosition, store);
             playBobberCastSound(store, bobberPosition);
         } catch (Throwable throwable) {
@@ -379,10 +383,11 @@ public final class FishingService {
             return;
         }
         UUID playerId = session.getPlayerUuid();
-        sessionsByPlayerId.remove(playerId, session);
+        if (!sessionsByPlayerId.remove(playerId, session)) {
+            return;
+        }
         cancelTask(biteTasksByPlayerId.remove(playerId));
         cancelTask(expiryTasksByPlayerId.remove(playerId));
-        setBobberBiting(store, session, false);
         removeBobber(store, session);
         session.setState(FishingSessionState.EXPIRED);
     }
@@ -406,25 +411,6 @@ public final class FishingService {
             store.removeEntity(session.getBobberRef(), RemoveReason.REMOVE);
             session.setBobberRef(null);
         }
-    }
-
-    private void setBobberBiting(Store<EntityStore> store, FishingSession session, boolean biting) {
-        if (session.getBobberRef() == null || !session.getBobberRef().isValid()) {
-            return;
-        }
-
-        FishingBobberComponent bobber = store.getComponent(session.getBobberRef(), bobberType);
-        if (bobber == null) {
-            return;
-        }
-
-        bobber.setBiting(biting);
-        if (!biting) {
-            bobber.setBiteAnimationTime(0.0f);
-            bobber.setSplashCooldown(0.0f);
-            bobber.setSinkDepth(0.0f);
-        }
-        store.putComponent(session.getBobberRef(), bobberType, bobber);
     }
 
     private void syncBobberToSession(Store<EntityStore> store, FishingSession session) {
@@ -481,7 +467,7 @@ public final class FishingService {
         Vector3d startPosition,
         Store<EntityStore> store
     ) {
-        var holder = ItemComponent.generatePickedUpItem(itemStack, startPosition.clone().add(0.0, 0.2, 0.0), store, playerEntityRef);
+        var holder = ItemComponent.generatePickedUpItem(itemStack, new Vector3d(startPosition).add(0.0, 0.2, 0.0), store, playerEntityRef);
         if (holder == null) {
             return;
         }
@@ -511,18 +497,23 @@ public final class FishingService {
 
         giveRewardWithVisual(playerEntityRef, player, reward, getBobberPosition(session), store);
 
-        String codexEntryId = null;
-        boolean discoveredNewFish = false;
-        boolean improvedCatchQuality = false;
-        if (reward.fishId() != null) {
-            codexEntryId = configFishCodexEntryId(reward.fishId());
-            discoveredNewFish = codexService.discover(data, codexEntryId);
-            improvedCatchQuality = data.recordBestCatchQuality(codexEntryId, reward.quality());
-        }
-        store.putComponent(playerEntityRef, dataType, data);
-
         clearSession(store, session);
-        notifyCatchMilestone(player, playerRef, reward, codexEntryId, discoveredNewFish, improvedCatchQuality);
+        if (reward.fishId() == null) {
+            return;
+        }
+
+        var slot = codexService.forFish(reward.fishId()).slot();
+        boolean discovered = data.discover(slot.id());
+        boolean improved = data.recordBestCatchQuality(slot.id(), reward.quality());
+        if (discovered || improved) {
+            store.putComponent(playerEntityRef, dataType, data);
+            Message title = Message.translation(discovered ? "server.tinyFishing.newFish" : "server.tinyFishing.newBest");
+            Message subtitle = Message.join(
+                Message.translation(slot.nameKey()), Message.raw(" · "),
+                Message.translation("server.tinyFishing.quality." + reward.quality())
+            );
+            showCatchMilestoneTitle(playerRef, title, subtitle);
+        }
     }
 
     private void cancelTask(ScheduledFuture<?> task) {
@@ -531,37 +522,8 @@ public final class FishingService {
         }
     }
 
-    private void notifyCatchMilestone(Player player, PlayerRef playerRef, CatchReward reward, String codexEntryId, boolean discoveredNewFish, boolean improvedCatchQuality) {
-        if (player == null || playerRef == null || reward.fishId() == null) {
-            return;
-        }
-
-        String fishDisplayName = resolveCodexDisplayName(codexEntryId, reward.displayName());
-
-        if (discoveredNewFish) {
-            showCatchMilestoneTitle(
-                playerRef,
-                com.hypixel.hytale.server.core.Message.raw(NEW_FISH_DISCOVERY_TITLE),
-                com.hypixel.hytale.server.core.Message.raw(fishDisplayName)
-            );
-            return;
-        }
-
-        if (improvedCatchQuality && reward.quality() != null && !reward.quality().isBlank()) {
-            showCatchMilestoneTitle(
-                playerRef,
-                com.hypixel.hytale.server.core.Message.raw(NEW_QUALITY_DISCOVERY_TITLE),
-                com.hypixel.hytale.server.core.Message.raw(toTitleCase(reward.quality()) + " " + fishDisplayName)
-            );
-        }
-    }
-
-    private void showCatchMilestoneTitle(
-        PlayerRef playerRef,
-        com.hypixel.hytale.server.core.Message title,
-        com.hypixel.hytale.server.core.Message subtitle
-    ) {
-        EventTitleUtil.showEventTitleToPlayer(playerRef, title, subtitle, true);
+    private void showCatchMilestoneTitle(PlayerRef playerRef, Message title, Message subtitle) {
+        EventTitleUtil.showEventTitleToPlayer(playerRef, title, subtitle, EventTitleStyle.Default);
 
         int soundId = resolveDiscoverySoundId();
         if (soundId == SoundEvent.EMPTY_ID) {
@@ -569,29 +531,6 @@ public final class FishingService {
         }
 
         SoundUtil.playSoundEvent2dToPlayer(playerRef, soundId, SoundCategory.UI);
-    }
-
-    private String toTitleCase(String value) {
-        if (value == null || value.isBlank()) {
-            return "";
-        }
-        return Character.toUpperCase(value.charAt(0)) + value.substring(1).toLowerCase();
-    }
-
-    private String resolveCodexDisplayName(String codexEntryId, String fallbackDisplayName) {
-        CodexEntryDefinition codexEntry = codexEntriesById.get(codexEntryId);
-        if (codexEntry == null || codexEntry.displayName() == null || codexEntry.displayName().isBlank()) {
-            return fallbackDisplayName;
-        }
-        return codexEntry.displayName();
-    }
-
-    private boolean isConfiguredRod(String itemId) {
-        return itemId != null && configuredRodItemIds.contains(itemId);
-    }
-
-    private String configFishCodexEntryId(String fishId) {
-        return codexEntryIdsByFishId.getOrDefault(fishId, fishId);
     }
 
     private UUID resolvePlayerId(Ref<EntityStore> playerEntityRef) {
@@ -632,9 +571,9 @@ public final class FishingService {
         SoundUtil.playSoundEvent3d(
             soundId,
             SoundCategory.SFX,
-            bobberPosition.getX(),
-            bobberPosition.getY(),
-            bobberPosition.getZ(),
+            bobberPosition.x(),
+            bobberPosition.y(),
+            bobberPosition.z(),
             BOBBER_CAST_SOUND_VOLUME,
             1.0f,
             store
@@ -643,34 +582,12 @@ public final class FishingService {
 
     private void expireSessionWithoutWorldAccess(FishingSession session) {
         UUID playerId = session.getPlayerUuid();
-        sessionsByPlayerId.remove(playerId, session);
+        if (!sessionsByPlayerId.remove(playerId, session)) {
+            return;
+        }
         cancelTask(biteTasksByPlayerId.remove(playerId));
         cancelTask(expiryTasksByPlayerId.remove(playerId));
         session.setState(FishingSessionState.EXPIRED);
-    }
-
-    private Set<String> buildConfiguredRodItemIds(TinyFishingConfig config) {
-        Set<String> itemIds = new HashSet<>();
-        for (var rodDefinition : config.rods()) {
-            itemIds.add(rodDefinition.itemId());
-        }
-        return Set.copyOf(itemIds);
-    }
-
-    private Map<String, String> buildCodexEntryIdsByFishId(TinyFishingConfig config) {
-        Map<String, String> entryIdsByFishId = new HashMap<>();
-        for (FishDefinition fishDefinition : config.fishDefinitions()) {
-            entryIdsByFishId.put(fishDefinition.id(), fishDefinition.codexEntryId());
-        }
-        return Map.copyOf(entryIdsByFishId);
-    }
-
-    private Map<String, CodexEntryDefinition> buildCodexEntriesById(TinyFishingConfig config) {
-        Map<String, CodexEntryDefinition> entriesById = new HashMap<>();
-        for (CodexEntryDefinition codexEntry : config.codexEntries()) {
-            entriesById.put(codexEntry.id(), codexEntry);
-        }
-        return Map.copyOf(entriesById);
     }
 
     private static final class SchedulerThreadFactory implements ThreadFactory {

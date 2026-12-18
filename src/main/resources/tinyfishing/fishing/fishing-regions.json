@@ -50,13 +50,14 @@
     "displayName": "Zone 1 Shores",
     "environmentIds": ["Env_Zone1_Shores"],
     "fishEntries": [
-      { "targetId": "clownfish", "weight": 24 },
-      { "targetId": "tang_blue", "weight": 18 },
+      { "targetId": "clownfish", "weight": 21 },
+      { "targetId": "tang_blue", "weight": 15 },
       { "targetId": "tang_chevron", "weight": 16 },
       { "targetId": "tang_lemon_peel", "weight": 14 },
       { "targetId": "tang_sailfin", "weight": 10 },
       { "targetId": "pufferfish", "weight": 10 },
-      { "targetId": "lobster", "weight": 8 }
+      { "targetId": "lobster", "weight": 8 },
+      { "targetId": "crab", "weight": 6 }
     ],
     "trashEntries": [
       { "itemId": "Deco_Coral_Shell", "weight": 35 },
@@ -71,15 +72,16 @@
     "displayName": "Zone 2 Shores",
     "environmentIds": ["Env_Zone2_Shores"],
     "fishEntries": [
-      { "targetId": "jellyfish_blue", "weight": 18 },
-      { "targetId": "jellyfish_cyan", "weight": 18 },
+      { "targetId": "jellyfish_blue", "weight": 16 },
+      { "targetId": "jellyfish_cyan", "weight": 15 },
       { "targetId": "jellyfish_green", "weight": 18 },
       { "targetId": "jellyfish_yellow", "weight": 14 },
       { "targetId": "jellyfish_red", "weight": 10 },
       { "targetId": "jellyfish_man_of_war", "weight": 4 },
       { "targetId": "tang_blue", "weight": 8 },
       { "targetId": "clownfish", "weight": 6 },
-      { "targetId": "pufferfish", "weight": 4 }
+      { "targetId": "pufferfish", "weight": 4 },
+      { "targetId": "crab", "weight": 5 }
     ],
     "trashEntries": [
       { "itemId": "Deco_Coral_Shell", "weight": 35 },
@@ -176,6 +178,81 @@
       { "itemId": "Rubble_Stone", "weight": 55 },
       { "itemId": "Ingredient_Stick", "weight": 25 },
       { "itemId": "Deco_Coral_Shell", "weight": 20 }
+    ],
+    "prizeEntries": []
+  },
+  {
+    "regionId": "zone0_temperate",
+    "displayName": "Temperate Ocean",
+    "environmentIds": ["Env_Zone0", "Env_Zone0_Temperate"],
+    "fishEntries": [
+      { "targetId": "tang_blue", "weight": 35 },
+      { "targetId": "pufferfish", "weight": 30 },
+      { "targetId": "jellyfish_blue", "weight": 20 },
+      { "targetId": "lobster", "weight": 12 },
+      { "targetId": "whale_humpback", "weight": 3 }
+    ],
+    "trashEntries": [
+      { "itemId": "Deco_Coral_Shell", "weight": 35 },
+      { "itemId": "Deco_Coral_Shell_Purple", "weight": 25 },
+      { "itemId": "Deco_Starfish", "weight": 20 },
+      { "itemId": "Ingredient_Stick", "weight": 20 }
+    ],
+    "prizeEntries": []
+  },
+  {
+    "regionId": "zone0_warm",
+    "displayName": "Warm Ocean",
+    "environmentIds": ["Env_Zone0_Warm"],
+    "fishEntries": [
+      { "targetId": "clownfish", "weight": 30 },
+      { "targetId": "tang_lemon_peel", "weight": 25 },
+      { "targetId": "tang_sailfin", "weight": 20 },
+      { "targetId": "jellyfish_red", "weight": 18 },
+      { "targetId": "shark_hammerhead", "weight": 7 }
+    ],
+    "trashEntries": [
+      { "itemId": "Deco_Coral_Shell", "weight": 35 },
+      { "itemId": "Deco_Coral_Shell_Purple", "weight": 25 },
+      { "itemId": "Deco_Starfish", "weight": 20 },
+      { "itemId": "Ingredient_Stick", "weight": 20 }
+    ],
+    "prizeEntries": []
+  },
+  {
+    "regionId": "zone0_cold",
+    "displayName": "Cold Ocean",
+    "environmentIds": ["Env_Zone0_Cold"],
+    "fishEntries": [
+      { "targetId": "salmon", "weight": 45 },
+      { "targetId": "frostgill", "weight": 28 },
+      { "targetId": "trilobite", "weight": 17 },
+      { "targetId": "snapjaw", "weight": 7 },
+      { "targetId": "whale_humpback", "weight": 3 }
+    ],
+    "trashEntries": [
+      { "itemId": "Deco_Coral_Shell", "weight": 35 },
+      { "itemId": "Deco_Coral_Shell_Purple", "weight": 25 },
+      { "itemId": "Deco_Starfish", "weight": 20 },
+      { "itemId": "Ingredient_Stick", "weight": 20 }
+    ],
+    "prizeEntries": []
+  },
+  {
+    "regionId": "zone4_volcanic",
+    "displayName": "Volcanic Waters",
+    "environmentIds": ["Env_Zone4", "Env_Zone4_Shores", "Env_Zone4_Volcanoes", "Env_Zone4_Caves_Volcanic"],
+    "fishEntries": [
+      { "targetId": "trilobite_black", "weight": 40 },
+      { "targetId": "crab", "weight": 26 },
+      { "targetId": "eel_moray", "weight": 22 },
+      { "targetId": "shellfish_lava", "weight": 12 }
+    ],
+    "trashEntries": [
+      { "itemId": "Deco_Coral_Shell", "weight": 35 },
+      { "itemId": "Deco_Coral_Shell_Purple", "weight": 25 },
+      { "itemId": "Deco_Starfish", "weight": 20 },
+      { "itemId": "Ingredient_Stick", "weight": 20 }
     ],
     "prizeEntries": []
   }

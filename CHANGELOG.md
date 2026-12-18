@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Updated casting, water detection, bobber movement and the server manifest for Hytale 0.8.3.
+- Extended the codex from 26 to 30 catches and added three ocean regions and volcanic waters.
+- Restored portraits and added pixel art, habitat hints, discovery progress and written quality labels.
+- Added Spanish translations and localized discovery notifications.
+- Kept 1.0 save keys and slot order. Removed the world-wide entity scan on each cast.
+- Added cross-platform build paths and regression tests against the local game assets.
+
 ## 1.0
 
 - released Tiny Fishing as a focused Hytale fishing mod

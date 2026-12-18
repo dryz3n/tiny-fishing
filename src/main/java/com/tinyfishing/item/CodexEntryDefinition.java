@@ -4,6 +4,6 @@ public record CodexEntryDefinition(
     String id,
     String displayName,
     String iconPath,
-    String hint
+    String nameKey
 ) {
 }

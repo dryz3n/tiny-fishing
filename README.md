@@ -1,95 +1,49 @@
 # Tiny Fishing
 
-Tiny Fishing is a focused Hytale fishing mod built around a short, cozy, and readable loop.
+![Sunset over the fishing spot](src/main/resources/Common/UI/Custom/TinyFishing/Dusk.png)
 
-Cast into water, wait for the bite, reel at the right time, and slowly fill out a codex of fish across different biomes.
+One rod, a little splash and a collection of 30 catches. Tiny Fishing 1.1.0 is a Hytale mod built and tested against **0.8.3**.
 
-![Tiny Fishing hero loop](docs/media/hero-loop.gif)
+## How to fish
 
-## Quick Start
+1. Open pocket crafting with `Tab` and make a Fishing Rod with two sticks, two fibre and one wild berry.
+2. Equip it and right-click water within 12 blocks.
+3. Watch the float. After 2–5 seconds it dips and splashes. Right-click again within four seconds to reel in.
+4. Aim away from water and right-click the rod to open your Fishing Codex. Press `Esc` to close it.
 
-1. Craft a `Fishing Rod` in pocket crafting (`Tab` menu).
-2. Equip the rod and cast into water.
-3. Wait for the bite splash and sound.
-4. Reel during the bite window.
-5. To open the Codex, hold the rod, aim away from water, and right-click.
-6. Press `Esc` to close the Codex.
+![Casting and reeling](docs/media/hero-loop.gif)
 
-## Download & Installation
-
-CurseForge is the recommended way to download and install Tiny Fishing.
-
-CurseForge page: link to be added.
-
-You can also download the release jar from GitHub Releases.
-
-Place `tiny-fishing-1.0.jar` in your world's `mods` folder and then start or reload the world.
-
-Example paths:
-
-- macOS: `~/Library/Application Support/Hytale/UserData/Saves/<YourWorldName>/mods`
-- Windows: `%AppData%/Hytale/UserData/Saves/<YourWorldName>/mods`
-- Linux: `~/.local/share/Hytale/UserData/Saves/<YourWorldName>/mods`
-
-If you build from source, run:
-
-```bash
-./gradlew jar
-```
-
-The jar will be created at:
-
-`build/libs/tiny-fishing-1.0.jar`
+Each successful reel gives you a fish (70%), a piece of debris (20%) or a prize (10%). Prizes include gems, ores and eternal crop seeds. There are no levels or extra minigames.
 
 ## Fishing Codex
 
-The Codex is built around the vanilla fish currently available in Hytale and is intended to expand as vanilla adds more fish over time.
+The 26 original slots keep their numbers. Four more catches round out the collection. Look for a crab on the shore or take a trip out to sea. Even the volcanic coast has something to catch in the **water**.
 
-- fish are split across different zones and biomes
-- every fish has a fixed slot
-- undiscovered fish stay hidden as gaps
-- border color reflects the best quality you have ever caught for that fish
+- Each empty slot gives a habitat hint. Hover over any slot to see all its fishing spots.
+- A portrait and name appear after your first catch. The label and border record your best quality.
+- The bar tracks discoveries across all 15 fishing regions. The interface and catch notifications support English and Spanish.
+- `/tf codex` opens the collection. **`/tf reset` clears your discoveries and best qualities.**
 
-![Fishing Codex overview](docs/media/codex-overview.png)
+## Installation
 
-![Fishing Codex preview](docs/media/codex-preview.gif)
+Stop the world or server and back up your save. Replace the old Tiny Fishing JAR with `tiny-fishing-1.1.0.jar` in the world's `mods` folder, then restart. Keep just one copy. Version 1.1.0 reads the existing 1.0 collection.
 
-## Features
+| Platform | World mods folder |
+| --- | --- |
+| Windows | `%AppData%\Hytale\UserData\Saves\<World>\mods` |
+| macOS | `~/Library/Application Support/Hytale/UserData/Saves/<World>/mods` |
+| Linux | `~/.local/share/Hytale/UserData/Saves/<World>/mods` |
 
-- simple cast, wait, and reel fishing flow
-- no fishing minigame
-- new fish and new best quality discovery alerts
-- biome-based fish progression through the Codex
-- region-based fish and trash tables
-- global prize pool with gems, ores, and eternal crop seeds
+For a dedicated server, use the `mods` directory in the server's working directory. Check the [releases](https://github.com/dryz3n/tiny-fishing/releases) for a build matching your server, or build from source.
 
-## Loot & Crafting
+## Build and test
 
-Loot balance:
+Install JDK 25 and Hytale's release channel. The wrapper locates the local server and game assets automatically.
 
-- fish: `70%`
-- trash: `20%`
-- prize: `10%`
+```powershell
+.\gradlew.bat clean build
+```
 
-The `Fishing Rod` is crafted in pocket crafting with:
+On macOS or Linux run `./gradlew clean build`. The output is `build/libs/tiny-fishing-1.1.0.jar`. See [technical notes](docs/dev/TECHNICAL.md) for custom paths and testing.
 
-- `Stick x2`
-- `Fibre x2`
-- `Wild Berries x1`
-
-![Fishing Rod crafting](docs/media/crafting-fishing-rod.png)
-
-## Commands
-
-- `/tf codex`
-- `/tf reset`
-
-## Links
-
-- `CHANGELOG.md`
-- `docs/release/RELEASE_NOTES_1.0.md`
-- `LICENSE`
-- `NOTICE`
-- `docs/dev/DESIGN.md`
-- `docs/dev/CONTENT_GUIDE.md`
-- `docs/dev/TECHNICAL.md`
+[What's new](docs/release/RELEASE_NOTES_1.1.0.md) · [Changelog](CHANGELOG.md) · [Content guide](docs/dev/CONTENT_GUIDE.md) · [License](LICENSE) · [Notice](NOTICE)

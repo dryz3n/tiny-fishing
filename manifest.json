@@ -1,18 +1,18 @@
 {
   "Group": "com.tinyfishing",
   "Name": "TinyFishing",
-  "Version": "1.0",
+  "Version": "1.1.0",
   "Description": "Slim Hytale fishing mod with a simple fishdex and active fishing loop.",
   "Authors": [
     {
       "Name": "skyru"
     }
   ],
-  "Website": "https://github.com/drytik/tiny-fishing",
+  "Website": "https://github.com/dryz3n/tiny-fishing",
   "DisabledByDefault": false,
   "IncludesAssetPack": true,
   "Dependencies": {},
   "OptionalDependencies": {},
-  "ServerVersion": "2026.03.26-89796e57b",
+  "ServerVersion": "~0.8.3",
   "Main": "com.tinyfishing.TinyFishingPlugin"
 }

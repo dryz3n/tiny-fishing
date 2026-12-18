@@ -2,8 +2,8 @@ package com.tinyfishing.component;
 
 import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.math.vector.Vector3d;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import org.joml.Vector3d;
 
 public final class FishingBobberComponent implements Component<EntityStore> {
     private final Vector3d anchorPosition = new Vector3d();
@@ -30,7 +30,7 @@ public final class FishingBobberComponent implements Component<EntityStore> {
     }
 
     public void setAnchorPosition(Vector3d anchorPosition) {
-        this.anchorPosition.assign(anchorPosition);
+        this.anchorPosition.set(anchorPosition);
     }
 
     public Ref<EntityStore> getOwnerPlayerRef() {
